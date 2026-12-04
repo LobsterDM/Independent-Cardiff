@@ -1,0 +1,25 @@
+name: Report a correction
+description: A listed business has closed, moved, or has wrong details.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Which business?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What's changed?
+      options: [It has closed, It has moved, Details are wrong, It is part of a chain, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What should it say instead? A link to a source helps us check.
+    validations:
+      required: true

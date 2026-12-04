@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Independent Cardiff</title>
+<title>Independent Cardiff: local independent shops, restaurants, cafés and bars</title>
 <meta name="description" content="A directory of Cardiff's local independent shops, restaurants, cafés and bars. No chains, no ratings.">
+<link rel="canonical" href="https://independentcardiff.co.uk/">
+<meta property="og:title" content="Independent Cardiff"><meta property="og:description" content="A directory of Cardiff's local independent shops, restaurants, cafés and bars. No chains, no ratings.">
+<meta property="og:url" content="https://independentcardiff.co.uk/"><meta property="og:type" content="website"><meta property="og:site_name" content="Independent Cardiff">
+<link rel="alternate" type="application/rss+xml" title="Independent Cardiff: recently added" href="https://independentcardiff.co.uk/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Independent Cardiff","alternateName":"Caerdydd Annibynnol","url":"https://independentcardiff.co.uk/","description":"A directory of Cardiff's local independent shops, restaurants, cafés and bars.","potentialAction":{"@type":"SearchAction","target":"https://independentcardiff.co.uk/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script data-goatcounter="https://independentcardiff.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -49,6 +55,12 @@ html{scroll-padding-top:80px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
 .tabs .n{font-weight:500;margin-left:6px}
 @media(max-width:600px){.tabs button{padding:0 12px;font-size:16px}}
+.mnav{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;margin:14px 0 0;padding:0;font-weight:600}
+.mnav a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.feats[hidden]{display:none}
+.feats button{font:500 15px Barlow;min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:20px;background:var(--paper);color:var(--ink);cursor:pointer}
+.feats button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
 </style>
 <header class="mast">
   <div class="wrap">
@@ -57,6 +69,7 @@ html{scroll-padding-top:80px}
         <h1>Independent Cardiff</h1>
         <div class="cy" lang="cy">Caerdydd Annibynnol</div>
         <p class="lede">A directory of the city's local independent shops, restaurants, cafés and bars. No chains, and no star ratings: just who they are and where to find them.</p>
+        <nav aria-label="Main"><ul class="mnav"><li><a href="collections/">Collections</a></li><li><a href="new/">Recently added</a></li><li><a href="https://github.com/LobsterDM/Independent-Cardiff/issues/new?template=suggest-business.yml" target="_blank" rel="noopener">Suggest a business<span class="sr"> (opens in a new tab)</span></a></li></ul></nav>
       </div>
       <svg class="shops" viewBox="0 0 300 120" aria-hidden="true">
         <defs><g id="f"><rect x="0" y="22" width="56" height="98" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M4 22 Q28 -6 52 22" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><rect x="8" y="34" width="40" height="10" fill="var(--ink)"/><rect x="8" y="52" width="40" height="34" fill="var(--chip)" stroke="var(--ink)" stroke-width="2"/><rect x="20" y="92" width="16" height="28" fill="var(--ink)"/><path d="M8 47 h40" stroke="var(--red)" stroke-width="4"/></g></defs>
@@ -69,6 +82,7 @@ html{scroll-padding-top:80px}
       <label class="sr" for="area">Filter by area</label>
       <select id="area"><option value="">All areas</option></select>
     </form>
+    <div class="feats" id="feats" role="group" aria-label="Filter by what you need" hidden></div>
     <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
   </div>
 </header>
@@ -94,6 +108,8 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px) 48px}
 .letter:first-child{padding-top:0}
 .biz{break-inside:avoid;padding:14px 0 16px;border-bottom:1px solid var(--rule)}
 .biz h3{font-size:25px;font-weight:800;line-height:1.1}
+.biz h3 a{text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--soft)}
+.biz h3 a:hover{text-decoration-thickness:3px;text-decoration-color:var(--red)}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .cat{font:600 14px Barlow;background:var(--ink);color:var(--yel);padding:1px 8px;border-radius:3px}
 .addr{font-weight:600;margin:4px 0}
@@ -109,6 +125,33 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px) 48px}
 <main id="main" tabindex="-1"><div class="wrap"><h2 class="sr">Listings</h2><div class="list" id="list"></div></div></main>
 
 <style>
+.explore{background:var(--chip);border-top:4px solid var(--ink);padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.explore h2{font-size:clamp(32px,5vw,44px);font-weight:800}
+.explore .intro{margin:6px 0 20px;max-width:60ch}
+.colls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.colls li{background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:16px 18px}
+.colls h3{font-size:24px;font-weight:800;line-height:1.1}
+.colls p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.colls .n{color:var(--ink);font-weight:600}
+.morelink{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-weight:600;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.recent{margin-top:40px}
+.recent[hidden]{display:none}
+</style>
+<section class="explore" aria-labelledby="ex-h">
+  <div class="wrap">
+    <h2 id="ex-h">Collections</h2>
+    <p class="intro">Routes and themes through the directory, from a walk round the arcades to the city's record shops.</p>
+    <ul class="colls" id="colls"></ul>
+    <a class="morelink" href="collections/">All collections</a>
+    <div class="recent" id="recent" hidden>
+      <h2>Recently added</h2>
+      <ul class="colls" id="recentlist"></ul>
+      <a class="morelink" href="new/">Everything added recently</a> <a class="morelink" href="feed.xml" style="margin-left:16px">RSS feed</a>
+    </div>
+  </div>
+</section>
+
+<style>
 footer{background:#141414;color:#f2ecd6;padding:36px max(5vw,16px);border-top:4px solid #ffd21f}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
 footer h2{font-size:26px;color:#ffd21f}
@@ -120,7 +163,7 @@ footer p.studio{grid-column:1/-1;max-width:none;border-top:1px solid #4a4530;pad
 <footer>
   <div class="wrap">
     <div><h2>Why no ratings?</h2><p>Star ratings are easy to game and easy to weaponise against small businesses. Every place here is listed because it's local and independent, not because of a score.</p></div>
-    <div><h2>Know one we've missed?</h2><p>This directory grows as new independents are found. If you know a Cardiff independent that belongs here, tell the site's editor.</p></div>
+    <div><h2>Know one we've missed?</h2><p>This directory grows as new independents are found. If you know a Cardiff independent that belongs here, <a href="https://github.com/LobsterDM/Independent-Cardiff/issues/new?template=suggest-business.yml" target="_blank" rel="noopener">suggest a business<span class="sr"> (opens in a new tab)</span></a>.</p></div>
     <div><h2>Always check before you go</h2><p>Small businesses move and change hours. Listings were last reviewed on <span id="updated">—</span>.</p></div>
     <p class="studio">Site built and looked after by <a href="https://russelldavies.studio" target="_blank" rel="noopener">Russell Davies Studio<span class="sr"> (opens in a new tab)</span></a>: low-cost websites, maintenance and hosting for small businesses.</p>
   </div>
@@ -131,7 +174,9 @@ footer p.studio{grid-column:1/-1;max-width:none;border-top:1px solid #4a4530;pad
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
-let DATA=[],CATS={},state={cat:'',q:'',area:'',tag:''};
+let DATA=[],CATS={},FEATS={},META={},state={cat:'',q:'',area:'',tag:'',feat:''};
+const SUGGEST='https://github.com/LobsterDM/Independent-Cardiff/issues/new?template=suggest-business.yml';
+const track=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(_){}};
 
 const sortKey=n=>n.replace(/^the\s+/i,'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
 const letterOf=n=>{const c=sortKey(n)[0]||'#';return /[A-Z]/.test(c)?c:'#'};
@@ -140,6 +185,7 @@ function matches(b){
   if(state.cat&&!b.categories.includes(state.cat))return false;
   if(state.area&&b.area!==state.area)return false;
   if(state.tag&&!(b.tags||[]).includes(state.tag))return false;
+  if(state.feat&&!(b.features||[]).includes(state.feat))return false;
   if(state.q){
     const hay=[b.name,b.area,b.address,b.description,(b.tags||[]).join(' '),b.categories.map(c=>CATS[c]).join(' ')].join(' ').toLowerCase();
     return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
@@ -153,18 +199,26 @@ function tabs(){
   $('tabs').innerHTML=opts.map(([k,v,n])=>`<button type="button" data-cat="${esc(k)}" aria-pressed="${state.cat===k}">${esc(v)}<span class="n"> ${n}<span class="sr"> businesses</span></span></button>`).join('');
 }
 
+// Feature filters only appear once at least 3 listings have that feature recorded.
+function feats(){
+  const shown=Object.entries(FEATS).map(([k,v])=>[k,v,DATA.filter(b=>(b.features||[]).includes(k)).length]).filter(f=>f[2]>=3||f[0]===state.feat);
+  $('feats').hidden=!shown.length;
+  $('feats').innerHTML=shown.map(([k,v,n])=>`<button type="button" data-feat="${esc(k)}" aria-pressed="${state.feat===k}">${esc(v)}<span class="sr"> (${n} businesses)</span></button>`).join('');
+}
+
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 function render(){
-  const ae=document.activeElement,keepCat=ae&&ae.closest&&ae.closest('#tabs')?ae.dataset.cat:null;
-  tabs();
+  const ae=document.activeElement,keepCat=ae&&ae.closest&&ae.closest('#tabs')?ae.dataset.cat:null,keepFeat=ae&&ae.closest&&ae.closest('#feats')?ae.dataset.feat:null;
+  tabs();feats();
   if(keepCat!==null)$('tabs').querySelector(`[data-cat="${CSS.escape(keepCat)}"]`)?.focus();
+  if(keepFeat!==null)$('feats').querySelector(`[data-feat="${CSS.escape(keepFeat)}"]`)?.focus();
   const rows=DATA.filter(matches).sort((a,b)=>sortKey(a.name).localeCompare(sortKey(b.name)));
   $('count').textContent=`${rows.length} ${rows.length===1?'business':'businesses'}`;
   $('tagnote').innerHTML=state.tag?`<button type="button" id="cleartag">Tag: ${esc(state.tag)} <span aria-hidden="true">✕</span><span class="sr">, clear this filter</span></button>`:'';
   const letters=[...new Set(rows.map(b=>letterOf(b.name)))];
   $('az').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(L=>letters.includes(L)?`<a href="#L-${L}" data-jump="L-${L}">${L}</a>`:`<span aria-hidden="true">${L}</span>`).join('');
   if(!rows.length){
-    $('list').innerHTML=`<div class="empty"><h2>Nothing matches that yet</h2><p>Try a different word or area, or clear the filters. If you know an independent that should be here, let the editor know.</p><button type="button" id="reset">Clear all filters</button></div>`;
+    $('list').innerHTML=`<div class="empty"><h2>Nothing matches that yet</h2><p>Try a different word or area, or clear the filters. If you know an independent that should be here, <a href="${SUGGEST}" target="_blank" rel="noopener">suggest a business<span class="sr"> (opens in a new tab)</span></a>.</p><button type="button" id="reset">Clear all filters</button></div>`;
     return;
   }
   let html='',cur='';
@@ -174,7 +228,7 @@ function render(){
     const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.name+', '+b.address);
     const web=safeUrl(b.website),ig=b.instagram?'https://www.instagram.com/'+encodeURIComponent(String(b.instagram).replace(/^@/,''))+'/':'';
     html+=`<article class="biz">
-      <h3>${esc(b.name)}</h3>
+      <h3><a href="place/${encodeURIComponent(b.id)}/">${esc(b.name)}</a></h3>
       <div class="cats">${b.categories.map(c=>`<span class="cat">${esc(CATS[c]||c)}</span>`).join('')}</div>
       <div class="addr">${esc(b.address)}</div>
       <p class="desc">${esc(b.description)}</p>
@@ -189,23 +243,42 @@ function ext(u,label,name){return `<a href="${esc(u)}" target="_blank" rel="noop
 function fromHash(){const h=location.hash.slice(1);state.cat=CATS[h]?h:'';}
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.cat;try{history.replaceState(null,'',state.cat?'#'+state.cat:location.pathname)}catch(_){};render()});
-$('q').addEventListener('input',e=>{state.q=e.target.value.trim();render()});
+let qTimer;
+$('q').addEventListener('input',e=>{state.q=e.target.value.trim();render();clearTimeout(qTimer);
+  qTimer=setTimeout(()=>{const q=state.q.toLowerCase();if(q.length>=3)track('search/'+q,'Search: '+q)},1500)});
+$('feats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.feat=state.feat===b.dataset.feat?'':b.dataset.feat;if(state.feat)track('filter/'+state.feat,'Filter: '+state.feat);render()});
 $('area').addEventListener('change',e=>{state.area=e.target.value;try{localStorage.setItem('ic-area',state.area)}catch(_){};render()});
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tag]');if(t){state.tag=t.dataset.tag;render();$('cleartag').focus();window.scrollTo({top:$('list').getBoundingClientRect().top+scrollY-90});return}
+  const t=e.target.closest('[data-tag]');if(t){state.tag=t.dataset.tag;track('tag/'+state.tag,'Tag: '+state.tag);render();$('cleartag').focus();window.scrollTo({top:$('list').getBoundingClientRect().top+scrollY-90});return}
   if(e.target.closest('#cleartag')){state.tag='';render();$('main').focus();return}
-  if(e.target.id==='reset'){state={cat:'',q:'',area:'',tag:''};$('q').value='';$('area').value='';render();$('q').focus();return}
+  if(e.target.id==='reset'){state={cat:'',q:'',area:'',tag:'',feat:''};$('q').value='';$('area').value='';render();$('q').focus();return}
   const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const h=document.getElementById(j.dataset.jump);if(h){h.scrollIntoView({behavior:calm.matches?'auto':'smooth'});h.focus({preventScroll:true})}}
 });
+fetch('collections.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{collections:[]}).then(c=>{
+  $('colls').innerHTML=(c.collections||[]).slice(0,6).map(x=>`<li><h3><a href="collections/${encodeURIComponent(x.id)}/">${esc(x.title)}</a></h3><p><span class="n">${(x.items||[]).length} places</span> · ${esc(x.intro)}</p></li>`).join('');
+}).catch(()=>{});
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#L-'))return;fromHash();render()});
 
 fetch('businesses.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  CATS=d.meta.categories;DATA=d.businesses.filter(b=>b&&b.name&&Array.isArray(b.categories));
+  META=d.meta;CATS=d.meta.categories;FEATS=d.meta.features||{};DATA=d.businesses.filter(b=>b&&b.name&&Array.isArray(b.categories));
   $('updated').textContent=new Date(d.meta.updated+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const areas=[...new Set(DATA.map(b=>b.area).filter(Boolean))].sort();
   $('area').insertAdjacentHTML('beforeend',areas.map(a=>`<option>${esc(a)}</option>`).join(''));
   try{const a=localStorage.getItem('ic-area');if(a&&areas.includes(a)){state.area=a;$('area').value=a}}catch(_){}
-  fromHash();render();
+  // Shareable filters: ?q=  ?tag=  ?area=  ?cat=  ?feature=
+  const P=new URLSearchParams(location.search);
+  if(P.get('q')){state.q=P.get('q').trim();$('q').value=state.q}
+  if(P.get('tag'))state.tag=P.get('tag');
+  if(P.get('area')&&areas.includes(P.get('area'))){state.area=P.get('area');$('area').value=state.area}
+  if(P.get('feature')&&FEATS[P.get('feature')])state.feat=P.get('feature');
+  fromHash();if(CATS[P.get('cat')])state.cat=P.get('cat');
+  render();
+  // Recently added: only businesses added after launch day.
+  const fresh=DATA.filter(b=>b.added>(META.launched||'')).sort((a,b)=>b.added.localeCompare(a.added)||a.name.localeCompare(b.name)).slice(0,6);
+  if(fresh.length){
+    $('recentlist').innerHTML=fresh.map(b=>`<li><h3><a href="place/${encodeURIComponent(b.id)}/">${esc(b.name)}</a></h3><p><span class="n">${esc(b.area)}</span> · ${esc(b.description)}</p></li>`).join('');
+    $('recent').hidden=false;
+  }
 }).catch(()=>{$('count').textContent='';$('list').innerHTML='<div class="empty"><h2>The directory couldn\'t load</h2><p>businesses.json needs to sit next to this page and be served over http(s). Opening the file straight from your computer will block it; use a local server or upload both files.</p></div>'});
 }
 </script>

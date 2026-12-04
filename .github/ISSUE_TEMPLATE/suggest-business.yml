@@ -1,0 +1,46 @@
+name: Suggest a business
+description: Tell us about a local independent business in Cardiff that should be in the directory.
+title: "Suggestion: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping! We list **local, independent** shops, restaurants, cafés and bars in Cardiff. No chains, and we never show ratings.
+  - type: input
+    id: name
+    attributes:
+      label: Business name
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: What kind of business is it?
+      multiple: true
+      options: [Shop / retail, Restaurant, Café, Bar]
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Address or street
+      description: As much as you know, e.g. "Albany Road, Roath".
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website or social media (optional)
+  - type: textarea
+    id: why
+    attributes:
+      label: What's it like? (optional)
+      description: A line or two on what they sell or serve.
+  - type: checkboxes
+    id: independent
+    attributes:
+      label: Independent?
+      options:
+        - label: As far as I know, this business is locally owned and not part of a chain.
+          required: true
