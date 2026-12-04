@@ -53,9 +53,10 @@ deleting a business.
 2. Run `python3 build.py` (it validates ids, categories, features and collection references).
 3. Commit with a clear message (e.g. "Add Bob's Bakery (Roath)") and push to `main`.
 4. Also mirror businesses.json to the claude.ai Project doc `directory/businesses.json` if available.
-5. To handle suggestions: read open issues at
-   https://github.com/LobsterDM/Independent-Cardiff/issues, verify each, add, and mention the
-   issue number in the commit ("Add X (Roath), closes #12").
+5. To handle suggestions: read open issues via
+   https://api.github.com/repos/LobsterDM/Independent-Cardiff/issues?state=open (the github.com
+   issues page blocks automated fetching), verify each, add, and mention the issue number in
+   the commit ("Add X (Roath), closes #12"); the commit closes the issue.
 
 ## Accessibility (required: WCAG 2.2 AA minimum)
 Any change to `index.html` must keep AA. Currently zero axe-core violations
