@@ -24,7 +24,7 @@ or "remove X, it's closed".
 
 ## Listing rules
 - Only local independent businesses in Cardiff. No chains (a small Cardiff/Welsh group of a
-  few sites is fine). Categories: retail, restaurant, cafe, bar.
+  few sites is fine). Categories: retail, restaurant, cafe, bar, takeaway.
 - Never add ratings, review scores or review quotes.
 - Descriptions in our own words, one or two short sentences.
 - Never invent a website, Instagram handle, phone or street number. Omit unknown fields;

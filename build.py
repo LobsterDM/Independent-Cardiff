@@ -20,7 +20,7 @@ BY_ID = {b["id"]: b for b in BIZ}
 REPO = "https://github.com/LobsterDM/Independent-Cardiff"
 SUGGEST_GH = REPO + "/issues/new?template=suggest-business.yml"
 SUGGEST_CFG = META.get("suggest", {})
-SCHEMA_TYPE = {"restaurant": "Restaurant", "cafe": "CafeOrCoffeeShop", "bar": "BarOrPub", "retail": "Store"}
+SCHEMA_TYPE = {"restaurant": "Restaurant", "cafe": "CafeOrCoffeeShop", "bar": "BarOrPub", "retail": "Store", "takeaway": "FoodEstablishment"}
 
 # Basic sanity checks so a bad edit fails loudly instead of publishing broken pages.
 ids = [b["id"] for b in BIZ]
@@ -172,7 +172,7 @@ for c in C:
           path=f"/collections/{c['id']}/", depth=2, current="collections", body=body, ld=ld))
 idx += "</ul>"
 write("collections/index.html", page(title="Collections | Independent Cardiff",
-      desc="Hand-picked routes and themes through Cardiff's independent shops, restaurants, cafés and bars.",
+      desc="Hand-picked routes and themes through Cardiff's independent shops, restaurants, cafés, bars and takeaways.",
       path="/collections/", depth=1, current="collections", body=idx))
 
 # ---- Recently added ----
@@ -196,10 +196,10 @@ if SUGGEST_CFG.get("endpoint") and SUGGEST_CFG.get("turnstileSiteKey"):
     opts = "".join(f'<option value="{h(b["id"])}">{h(b["name"])} ({h(b["area"])})</option>'
                    for b in sorted(BIZ, key=lambda x: x["name"].lower()))
     cats = "".join(f'<label class="opt"><input type="checkbox" name="categories" value="{h(c)}"> <span>{h(c)}</span></label>'
-                   for c in ["Shop / retail", "Restaurant", "Café", "Bar"])
+                   for c in ["Shop / retail", "Restaurant", "Café", "Bar", "Takeaway"])
     changes = "".join(f'<option>{h(c)}</option>' for c in ["It has closed", "It has moved", "Details are wrong", "It is part of a chain", "Something else"])
     body = f"""<h1 class="title">Suggest a business</h1>
-<p class="lede">Know a local independent shop, restaurant, café or bar in Cardiff that should be listed, or spotted something out of date? Tell us here. You don't need an account.</p>
+<p class="lede">Know a local independent shop, restaurant, café, bar or takeaway in Cardiff that should be listed, or spotted something out of date? Tell us here. You don't need an account.</p>
 <div id="summary" class="errsum" tabindex="-1" hidden></div>
 <form id="sform" class="form" novalidate data-endpoint="{h(SUGGEST_CFG['endpoint'])}">
 <fieldset><legend>What would you like to do?</legend>
@@ -229,7 +229,7 @@ if SUGGEST_CFG.get("endpoint") and SUGGEST_CFG.get("turnstileSiteKey"):
     extra = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'
 else:
     body = f"""<h1 class="title">Suggest a business</h1>
-<p class="lede">Know a local independent shop, restaurant, café or bar in Cardiff that should be listed, or spotted something out of date?</p>
+<p class="lede">Know a local independent shop, restaurant, café, bar or takeaway in Cardiff that should be listed, or spotted something out of date?</p>
 <p class="note">Our new suggestion form is being set up. For now, please <a href="{h(SUGGEST_GH)}" target="_blank" rel="noopener">suggest a business on GitHub<span class="sr"> (opens in a new tab)</span></a> or <a href="{h(REPO + '/issues/new?template=correction.yml')}" target="_blank" rel="noopener">report a correction<span class="sr"> (opens in a new tab)</span></a>.</p>"""
     extra = ""
 write("suggest/index.html", page(title="Suggest a business | Independent Cardiff",
@@ -247,7 +247,7 @@ items = "".join(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
     f"<title>Independent Cardiff: recently added</title><link>{SITE}/</link>"
     f'<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>'
-    f"<description>New local independent shops, restaurants, cafés and bars in Cardiff.</description>"
+    f"<description>New local independent shops, restaurants, cafés, bars and takeaways in Cardiff.</description>"
     f"<language>en-gb</language><lastBuildDate>{rfc822(META['updated'])}</lastBuildDate>{items}</channel></rss>\n")
 
 # ---- Sitemap ----

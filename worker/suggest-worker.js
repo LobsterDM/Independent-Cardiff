@@ -15,7 +15,7 @@
 // personal contact details.
 
 const LIMITS = { name: 120, address: 200, link: 300, about: 1500, details: 2000, change: 60 };
-const CATEGORIES = ["Shop / retail", "Restaurant", "Café", "Bar"];
+const CATEGORIES = ["Shop / retail", "Restaurant", "Café", "Bar", "Takeaway"];
 const CHANGES = ["It has closed", "It has moved", "Details are wrong", "It is part of a chain", "Something else"];
 
 function json(body, status, cors) {

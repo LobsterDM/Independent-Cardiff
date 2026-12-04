@@ -8,7 +8,8 @@
       "retail": "Shops & retail",
       "restaurant": "Restaurants",
       "cafe": "Cafés",
-      "bar": "Bars"
+      "bar": "Bars",
+      "takeaway": "Takeaways"
     },
     "features": {
       "step-free": "Step-free access",
@@ -94,6 +95,13 @@
     {"id": "barkers-tavern", "name": "Barker's Tavern", "categories": ["bar"], "tags": ["pub", "drinks"], "area": "City Centre", "address": "Castle Arcade, Cardiff", "description": "Barker family bar in Castle Arcade.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "vermut", "name": "Vermut", "categories": ["bar"], "tags": ["vermouth", "spanish", "small bar"], "area": "City Centre", "address": "Westgate Street, Cardiff (next to Curado)", "description": "Small Spanish-style vermouth bar.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "pipes-brewery", "name": "Pipes Brewery", "categories": ["bar", "retail"], "tags": ["craft beer", "brewery", "vegan beer"], "area": "Pontcanna", "address": "183A Kings Road, Cardiff (Kings Road Yard)", "description": "Microbrewery making vegan beers, with a taproom in Kings Road Yard.", "added": "2026-12-04", "checked": "2026-12-04", "features": ["vegan"]},
-    {"id": "tiny-rebel", "name": "Tiny Rebel Cardiff", "categories": ["bar"], "tags": ["craft beer", "welsh brewery", "late night"], "area": "City Centre", "address": "Westgate Street, Cardiff", "description": "City bar of the independent Newport brewery.", "added": "2026-12-04", "checked": "2026-12-04", "notes": "Add street number."}
+    {"id": "tiny-rebel", "name": "Tiny Rebel Cardiff", "categories": ["bar"], "tags": ["craft beer", "welsh brewery", "late night"], "area": "City Centre", "address": "Westgate Street, Cardiff", "description": "City bar of the independent Newport brewery.", "added": "2026-12-04", "checked": "2026-12-04", "notes": "Add street number."},
+    {"id": "dorothys-fish-bar", "name": "Dorothy's Fish Bar", "categories": ["takeaway"], "tags": ["fish and chips", "chicken curry", "late night", "chippy lane"], "area": "City Centre", "address": "39-40 Caroline Street, Cardiff CF10 1FF", "description": "Chippy Lane institution, opened in 1953 by Theo and Maria Stavri. Famous for its chicken curry and chips, served late into the night.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "tonys-fish-bar", "name": "Tony's Fish Bar", "categories": ["takeaway"], "tags": ["fish and chips", "late night", "chippy lane"], "area": "City Centre", "address": "41-42 Caroline Street, Cardiff CF10 1FF", "description": "Long-standing Chippy Lane fish bar next door to Dorothy's, and its friendly rival for Cardiff's late-night loyalty.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "golden-bbq", "name": "Golden BBQ", "categories": ["takeaway"], "tags": ["kebab", "shish", "grill", "delivery"], "area": "Heath", "address": "112 Caerphilly Road, Cardiff CF14 4QG", "description": "Independent kebab house, a repeat winner of Best Kebab Shop in Wales and named Wales and the South West's best takeaway at the 2026 Just Eat Awards.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "love-curry", "name": "Love Curry", "categories": ["takeaway"], "tags": ["indian", "bangladeshi", "curry", "delivery"], "area": "Canton", "address": "452 Cowbridge Road East, Cardiff CF5 1BJ", "description": "Victoria Park Indian takeaway with curry-house classics alongside house specials such as lamb podina and chicken shatkora. Named one of the UK's best takeaways at the Curry Life Awards.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "albany-fish-bar", "name": "Albany Fish Bar", "categories": ["takeaway"], "tags": ["fish and chips", "chippy"], "area": "Roath", "address": "18 Albany Road, Cardiff", "description": "Roath chip shop open since 1967, holder of a Guinness World Record for the fastest wrapping of chips.", "added": "2026-12-04", "checked": "2026-12-04", "notes": "Confirm full postcode. Deliveroo also lists a Caroline Street branch."},
+    {"id": "yans-fish-bar", "name": "Yans Fish Bar", "categories": ["takeaway"], "tags": ["fish and chips", "chippy"], "area": "Heath", "address": "182 Whitchurch Road, Cardiff", "description": "Neighbourhood fish and chip shop on Whitchurch Road, once named Cardiff's best chippy during National Chip Week.", "added": "2026-12-04", "checked": "2026-12-04", "notes": "Confirm full postcode."},
+    {"id": "posh-fish-and-chip-company", "name": "The Posh Fish & Chip Company", "categories": ["takeaway", "restaurant"], "tags": ["fish and chips", "sustainable fish"], "area": "Fairwater", "address": "Unit 1, Llantrisant Road Retail Park, Cardiff CF5 2BF", "description": "Cardiff-owned fish and chip shop founded in 2013, focused on sustainably sourced fish, with a second branch in Penarth.", "added": "2026-12-04", "checked": "2026-12-04"}
   ]
 }
