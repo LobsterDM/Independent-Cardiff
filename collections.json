@@ -4,49 +4,127 @@
       "id": "arcades-walk",
       "title": "The arcades walk",
       "intro": "Cardiff's Victorian and Edwardian arcades hold the city's densest cluster of independents. Start in Wyndham Arcade off St Mary Street, wander through Morgan and Royal Arcades, then head up to the Castle Quarter.",
-      "items": ["waterloo-tea", "spillers-records", "hobos", "maple-and-bean", "wallys-deli", "uncommon-ground", "whocult", "driftwood-designs", "queer-emporium", "khione", "troutmark-books", "love-stories", "ty-caws", "fabulous-welshcakes", "coffee-barker", "maison-de-boeuf", "gin-and-juice", "rum-and-fizz"]
+      "items": [
+        "waterloo-tea",
+        "spillers-records",
+        "hobos",
+        "maple-and-bean",
+        "wallys-deli",
+        "uncommon-ground",
+        "whocult",
+        "driftwood-designs",
+        "queer-emporium",
+        "khione",
+        "troutmark-books",
+        "love-stories",
+        "ty-caws",
+        "fabulous-welshcakes",
+        "coffee-barker",
+        "maison-de-boeuf",
+        "gin-and-juice",
+        "rum-and-fizz"
+      ]
+    },
+    {
+      "id": "chippy-lane",
+      "title": "Chippy Lane",
+      "intro": "Caroline Street runs between St Mary Street and The Hayes, and Cardiff has called it Chippy Lane since at least the 1970s. Chips have been fried here since the 1800s; today it's the city's after-hours canteen, where chips and curry sauce is the house speciality. Listed in street-number order.",
+      "items": [
+        "rotana-grill",
+        "lab-22",
+        "albany-fish-bar",
+        "bbq-xiang",
+        "dorothys-fish-bar",
+        "tonys-fish-bar"
+      ]
     },
     {
       "id": "cardiff-market",
       "title": "Inside Cardiff Market",
       "intro": "The Victorian market hall between St Mary Street and Trinity Street, with traders on the ground floor and the balcony.",
-      "items": ["hard-lines", "cardiff-bakestones", "kellys-records", "secret-garden-florist", "ffwrnes"]
+      "items": [
+        "hard-lines",
+        "cardiff-bakestones",
+        "kellys-records",
+        "secret-garden-florist",
+        "ffwrnes"
+      ]
     },
     {
       "id": "pontcanna-food",
       "title": "Eating and drinking in Pontcanna",
       "intro": "A short walk west of the city centre, Pontcanna's streets are packed with independent kitchens, bakeries and bars.",
-      "items": ["milkwood", "ogof", "heaneys", "uisce", "gorse", "thomas", "brod", "the-wardrobe", "toms-pizzas", "pipes-brewery"]
+      "items": [
+        "milkwood",
+        "ogof",
+        "heaneys",
+        "uisce",
+        "gorse",
+        "thomas",
+        "brod",
+        "the-wardrobe",
+        "toms-pizzas",
+        "pipes-brewery"
+      ]
     },
     {
       "id": "record-shops",
       "title": "Record shops",
       "intro": "From the world's oldest record shop to a market stall and a Roath favourite.",
-      "items": ["spillers-records", "kellys-records", "dvinyl-records"]
+      "items": [
+        "spillers-records",
+        "kellys-records",
+        "dvinyl-records"
+      ]
     },
     {
       "id": "bookshops",
       "title": "Independent bookshops",
       "intro": "New, second-hand, Welsh-language, romance and radical: Cardiff's independent bookshops cover a lot of ground.",
-      "items": ["troutmark-books", "love-stories", "wellfield-bookshop", "cant-a-mil", "shelf-life-books"]
+      "items": [
+        "troutmark-books",
+        "love-stories",
+        "wellfield-bookshop",
+        "cant-a-mil",
+        "shelf-life-books"
+      ]
     },
     {
       "id": "speciality-coffee",
       "title": "Roasters and speciality coffee",
       "intro": "Cafés that roast their own beans or take speciality coffee seriously.",
-      "items": ["uncommon-ground", "hard-lines", "quantum-coffee", "kin-and-ilk", "little-man-coffee"]
+      "items": [
+        "uncommon-ground",
+        "hard-lines",
+        "quantum-coffee",
+        "kin-and-ilk",
+        "little-man-coffee"
+      ]
     },
     {
       "id": "cocktail-bars",
       "title": "Cocktail bars",
       "intro": "Independent cocktail bars, from hidden speakeasies to gin bars in the arcades.",
-      "items": ["lab-22", "dead-canary", "pennyroyal", "gin-and-juice", "rum-and-fizz"]
+      "items": [
+        "lab-22",
+        "dead-canary",
+        "pennyroyal",
+        "gin-and-juice",
+        "rum-and-fizz"
+      ]
     },
     {
       "id": "welsh-made",
       "title": "Welsh-made and Welsh-language",
       "intro": "Places to find Welsh food, crafts, design and books in Welsh.",
-      "items": ["castle-welsh-crafts", "ty-caws", "fabulous-welshcakes", "cardiff-bakestones", "driftwood-designs", "cant-a-mil"]
+      "items": [
+        "castle-welsh-crafts",
+        "ty-caws",
+        "fabulous-welshcakes",
+        "cardiff-bakestones",
+        "driftwood-designs",
+        "cant-a-mil"
+      ]
     }
   ]
 }
