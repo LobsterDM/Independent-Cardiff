@@ -69,7 +69,7 @@ html{scroll-padding-top:80px}
         <h1>Independent Cardiff</h1>
         <div class="cy" lang="cy">Caerdydd Annibynnol</div>
         <p class="lede">A directory of the city's local independent shops, restaurants, cafés and bars. No chains, and no star ratings: just who they are and where to find them.</p>
-        <nav aria-label="Main"><ul class="mnav"><li><a href="collections/">Collections</a></li><li><a href="new/">Recently added</a></li><li><a href="https://github.com/LobsterDM/Independent-Cardiff/issues/new?template=suggest-business.yml" target="_blank" rel="noopener">Suggest a business<span class="sr"> (opens in a new tab)</span></a></li></ul></nav>
+        <nav aria-label="Main"><ul class="mnav"><li><a href="collections/">Collections</a></li><li><a href="new/">Recently added</a></li><li><a href="suggest/">Suggest a business</a></li></ul></nav>
       </div>
       <svg class="shops" viewBox="0 0 300 120" aria-hidden="true">
         <defs><g id="f"><rect x="0" y="22" width="56" height="98" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M4 22 Q28 -6 52 22" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><rect x="8" y="34" width="40" height="10" fill="var(--ink)"/><rect x="8" y="52" width="40" height="34" fill="var(--chip)" stroke="var(--ink)" stroke-width="2"/><rect x="20" y="92" width="16" height="28" fill="var(--ink)"/><path d="M8 47 h40" stroke="var(--red)" stroke-width="4"/></g></defs>
@@ -163,7 +163,7 @@ footer p.studio{grid-column:1/-1;max-width:none;border-top:1px solid #4a4530;pad
 <footer>
   <div class="wrap">
     <div><h2>Why no ratings?</h2><p>Star ratings are easy to game and easy to weaponise against small businesses. Every place here is listed because it's local and independent, not because of a score.</p></div>
-    <div><h2>Know one we've missed?</h2><p>This directory grows as new independents are found. If you know a Cardiff independent that belongs here, <a href="https://github.com/LobsterDM/Independent-Cardiff/issues/new?template=suggest-business.yml" target="_blank" rel="noopener">suggest a business<span class="sr"> (opens in a new tab)</span></a>.</p></div>
+    <div><h2>Know one we've missed?</h2><p>This directory grows as new independents are found. If you know a Cardiff independent that belongs here, <a href="suggest/">suggest a business</a>.</p></div>
     <div><h2>Always check before you go</h2><p>Small businesses move and change hours. Listings were last reviewed on <span id="updated">—</span>.</p></div>
     <p class="studio">Site built and looked after by <a href="https://russelldavies.studio" target="_blank" rel="noopener">Russell Davies Studio<span class="sr"> (opens in a new tab)</span></a>: low-cost websites, maintenance and hosting for small businesses.</p>
   </div>
@@ -175,7 +175,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 let DATA=[],CATS={},FEATS={},META={},state={cat:'',q:'',area:'',tag:'',feat:''};
-const SUGGEST='https://github.com/LobsterDM/Independent-Cardiff/issues/new?template=suggest-business.yml';
+const SUGGEST='suggest/';
 const track=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(_){}};
 
 const sortKey=n=>n.replace(/^the\s+/i,'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
@@ -218,7 +218,7 @@ function render(){
   const letters=[...new Set(rows.map(b=>letterOf(b.name)))];
   $('az').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(L=>letters.includes(L)?`<a href="#L-${L}" data-jump="L-${L}">${L}</a>`:`<span aria-hidden="true">${L}</span>`).join('');
   if(!rows.length){
-    $('list').innerHTML=`<div class="empty"><h2>Nothing matches that yet</h2><p>Try a different word or area, or clear the filters. If you know an independent that should be here, <a href="${SUGGEST}" target="_blank" rel="noopener">suggest a business<span class="sr"> (opens in a new tab)</span></a>.</p><button type="button" id="reset">Clear all filters</button></div>`;
+    $('list').innerHTML=`<div class="empty"><h2>Nothing matches that yet</h2><p>Try a different word or area, or clear the filters. If you know an independent that should be here, <a href="${SUGGEST}">suggest a business</a>.</p><button type="button" id="reset">Clear all filters</button></div>`;
     return;
   }
   let html='',cur='';

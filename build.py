@@ -18,7 +18,8 @@ SITE = META["site"].rstrip("/")
 CATS, FEATS = META["categories"], META.get("features", {})
 BY_ID = {b["id"]: b for b in BIZ}
 REPO = "https://github.com/LobsterDM/Independent-Cardiff"
-SUGGEST = REPO + "/issues/new?template=suggest-business.yml"
+SUGGEST_GH = REPO + "/issues/new?template=suggest-business.yml"
+SUGGEST_CFG = META.get("suggest", {})
 SCHEMA_TYPE = {"restaurant": "Restaurant", "cafe": "CafeOrCoffeeShop", "bar": "BarOrPub", "retail": "Store"}
 
 # Basic sanity checks so a bad edit fails loudly instead of publishing broken pages.
@@ -45,14 +46,12 @@ def safe_url(u):
 def ext(url, label, name):
     return f'<a href="{h(url)}" target="_blank" rel="noopener">{label}<span class="sr"> for {h(name)} (opens in a new tab)</span></a>'
 
-def page(*, title, desc, path, depth, current, body, ld=None):
+def page(*, title, desc, path, depth, current, body, ld=None, extra_head=""):
     up = "../" * depth
     nav = [("Directory", up or "./", "home"), ("Collections", f"{up}collections/", "collections"),
-           ("Recently added", f"{up}new/", "new"), ("Suggest a business", SUGGEST, "suggest")]
+           ("Recently added", f"{up}new/", "new"), ("Suggest a business", f"{up}suggest/", "suggest")]
     nav_html = "".join(
-        f'<li><a href="{h(u)}"{" aria-current=page" if k == current else ""}'
-        + (' target="_blank" rel="noopener"' if k == "suggest" else "")
-        + f'>{t}{"<span class=sr> (opens in a new tab)</span>" if k == "suggest" else ""}</a></li>'
+        f'<li><a href="{h(u)}"{" aria-current=page" if k == current else ""}>{t}</a></li>'
         for t, u, k in nav)
     ld_html = f'<script type="application/ld+json">{jsonld(ld)}</script>' if ld else ""
     return f"""<!DOCTYPE html>
@@ -70,6 +69,7 @@ def page(*, title, desc, path, depth, current, body, ld=None):
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/site.css">
 {ld_html}
+{extra_head}
 <script data-goatcounter="https://independentcardiff.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -98,7 +98,7 @@ def write(rel, html):
     p.write_text(html)
 
 # Clean generated folders so deleted businesses/collections disappear.
-for d in ("place", "collections", "new"):
+for d in ("place", "collections", "new", "suggest"):
     shutil.rmtree(ROOT / d, ignore_errors=True)
 
 in_coll = {}
@@ -137,9 +137,8 @@ for b in BIZ:
     same.sort(key=lambda x: (not set(x["categories"]) & set(b["categories"]), x["name"]))
     if same:
         body += f'<h2 class="sec">More in {h(b["area"])}</h2><ul class="cards">' + "".join(card(x, up) for x in same[:6]) + "</ul>"
-    corr = REPO + "/issues/new?template=correction.yml&title=" + quote(f"Correction: {name}")
     body += (f'<p class="note">Has {h(name)} closed, moved or changed? '
-             f'<a href="{h(corr)}" target="_blank" rel="noopener">Tell us about a correction<span class="sr"> (opens in a new tab)</span></a>.</p>')
+             f'<a href="{up}suggest/?correct={h(b["id"])}">Tell us about a correction</a>.</p>')
     pc = re.search(r"CF\d{1,2} ?\d[A-Z]{2}", b["address"])
     ld = {"@context": "https://schema.org", "@type": [SCHEMA_TYPE[c] for c in b["categories"]],
           "name": name, "description": b["description"], "url": f"{SITE}/place/{b['id']}/",
@@ -191,6 +190,52 @@ write("new/index.html", page(title="Recently added | Independent Cardiff",
       desc="The newest local independents added to the Independent Cardiff directory.",
       path="/new/", depth=1, current="new", body=body))
 
+# ---- Suggest / correct form ----
+SUGGEST_JS = (ROOT / "assets" / "suggest.js").read_text()
+if SUGGEST_CFG.get("endpoint") and SUGGEST_CFG.get("turnstileSiteKey"):
+    opts = "".join(f'<option value="{h(b["id"])}">{h(b["name"])} ({h(b["area"])})</option>'
+                   for b in sorted(BIZ, key=lambda x: x["name"].lower()))
+    cats = "".join(f'<label class="opt"><input type="checkbox" name="categories" value="{h(c)}"> <span>{h(c)}</span></label>'
+                   for c in ["Shop / retail", "Restaurant", "Café", "Bar"])
+    changes = "".join(f'<option>{h(c)}</option>' for c in ["It has closed", "It has moved", "Details are wrong", "It is part of a chain", "Something else"])
+    body = f"""<h1 class="title">Suggest a business</h1>
+<p class="lede">Know a local independent shop, restaurant, café or bar in Cardiff that should be listed, or spotted something out of date? Tell us here. You don't need an account.</p>
+<div id="summary" class="errsum" tabindex="-1" hidden></div>
+<form id="sform" class="form" novalidate data-endpoint="{h(SUGGEST_CFG['endpoint'])}">
+<fieldset><legend>What would you like to do?</legend>
+<label class="opt"><input type="radio" name="kind" value="suggestion" checked> <span>Suggest a new business</span></label>
+<label class="opt"><input type="radio" name="kind" value="correction"> <span>Correct an existing listing</span></label></fieldset>
+<div id="f-suggestion">
+<div class="field" id="w-name"><label class="lab" for="name">Business name <span class="req">(required)</span></label><p class="err" id="name-err" hidden></p><input type="text" id="name" maxlength="120" autocomplete="off"></div>
+<fieldset class="field" id="w-categories" aria-describedby="categories-hint"><legend>What kind of business is it? <span class="req">(required)</span></legend><span class="hint" id="categories-hint">Choose all that apply.</span><p class="err" id="categories-err" hidden></p>{cats}</fieldset>
+<div class="field" id="w-address"><label class="lab" for="address">Address or street <span class="req">(required)</span></label><span class="hint" id="address-hint">As much as you know, for example "Albany Road, Roath".</span><p class="err" id="address-err" hidden></p><input type="text" id="address" maxlength="200" autocomplete="off" aria-describedby="address-hint"></div>
+<div class="field"><label class="lab" for="link">Website or social media <span class="req">(optional)</span></label><input type="url" id="link" maxlength="300" inputmode="url" autocomplete="off"></div>
+<div class="field"><label class="lab" for="about">What's it like? <span class="req">(optional)</span></label><span class="hint" id="about-hint">A line or two on what they sell or serve.</span><textarea id="about" maxlength="1500" aria-describedby="about-hint"></textarea></div>
+<div class="field" id="w-independent"><p class="err" id="independent-err" hidden></p><label class="opt"><input type="checkbox" id="independent"> <span>As far as I know, this business is locally owned and not part of a chain. <span class="req">(required)</span></span></label></div>
+</div>
+<div id="f-correction" hidden>
+<div class="field" id="w-business"><label class="lab" for="business">Which business? <span class="req">(required)</span></label><p class="err" id="business-err" hidden></p><select id="business"><option value="">Choose a business</option>{opts}</select></div>
+<div class="field" id="w-change"><label class="lab" for="change">What's changed? <span class="req">(required)</span></label><p class="err" id="change-err" hidden></p><select id="change"><option value="">Choose one</option>{changes}</select></div>
+<div class="field" id="w-details"><label class="lab" for="details">Details <span class="req">(required)</span></label><span class="hint" id="details-hint">What should it say instead? A link to a source helps us check.</span><p class="err" id="details-err" hidden></p><textarea id="details" maxlength="2000" aria-describedby="details-hint"></textarea></div>
+</div>
+<div class="hp" aria-hidden="true"><label for="company">Leave this field empty</label><input type="text" id="company" tabindex="-1" autocomplete="off"></div>
+<div class="field" id="w-robot" tabindex="-1"><p class="lab" id="robot-label">Quick check that you're a person</p><p class="err" id="robot-err" hidden></p><div class="cf-turnstile" data-sitekey="{h(SUGGEST_CFG['turnstileSiteKey'])}" data-theme="auto" data-language="en-GB"></div><script>if(innerWidth<380)document.querySelector('.cf-turnstile').dataset.size='compact'</script></div>
+<p class="privacy">What you send is posted publicly in our project's GitHub repository so we can keep track of it. Please don't include personal details. Every suggestion is checked before it's listed.</p>
+<button type="submit" id="send">Send</button>
+<p id="status" role="status"></p>
+</form>
+<div id="done" class="done" hidden><h2 tabindex="-1" id="done-h">Thank you</h2><p id="done-msg"></p><p><a href="./">Send another</a> · <a href="../">Back to the directory</a></p></div>
+<script>{SUGGEST_JS}</script>"""
+    extra = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'
+else:
+    body = f"""<h1 class="title">Suggest a business</h1>
+<p class="lede">Know a local independent shop, restaurant, café or bar in Cardiff that should be listed, or spotted something out of date?</p>
+<p class="note">Our new suggestion form is being set up. For now, please <a href="{h(SUGGEST_GH)}" target="_blank" rel="noopener">suggest a business on GitHub<span class="sr"> (opens in a new tab)</span></a> or <a href="{h(REPO + '/issues/new?template=correction.yml')}" target="_blank" rel="noopener">report a correction<span class="sr"> (opens in a new tab)</span></a>.</p>"""
+    extra = ""
+write("suggest/index.html", page(title="Suggest a business | Independent Cardiff",
+      desc="Suggest a local independent business in Cardiff for the directory, or report a correction.",
+      path="/suggest/", depth=1, current="suggest", body=body, extra_head=extra))
+
 # ---- RSS ----
 def rfc822(s):
     return datetime.datetime.fromisoformat(s + "T09:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")
@@ -206,7 +251,7 @@ items = "".join(
     f"<language>en-gb</language><lastBuildDate>{rfc822(META['updated'])}</lastBuildDate>{items}</channel></rss>\n")
 
 # ---- Sitemap ----
-urls = [("/", META["updated"]), ("/collections/", META["updated"]), ("/new/", META["updated"])]
+urls = [("/", META["updated"]), ("/collections/", META["updated"]), ("/new/", META["updated"]), ("/suggest/", META["updated"])]
 urls += [(f"/collections/{c['id']}/", META["updated"]) for c in C]
 urls += [(f"/place/{b['id']}/", b.get("checked", b["added"])) for b in BIZ]
 (ROOT / "sitemap.xml").write_text(

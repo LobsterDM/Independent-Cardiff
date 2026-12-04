@@ -16,6 +16,10 @@
       "vegan": "Vegan options",
       "cymraeg": "Welsh spoken",
       "living-wage": "Real Living Wage employer"
+    },
+    "suggest": {
+      "endpoint": "",
+      "turnstileSiteKey": ""
     }
   },
   "businesses": [

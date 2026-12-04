@@ -49,6 +49,33 @@ h2.sec{font-size:30px;font-weight:800;margin:40px 0 12px;padding-bottom:6px;bord
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--ink);color:var(--yel);font-weight:600;border-radius:6px;text-decoration:none}
 .btn:hover{text-decoration:underline;text-decoration-color:var(--yel)}
 
+/* Suggest form */
+.form{max-width:640px;margin-top:28px}
+.form fieldset{border:0;margin:0 0 24px;padding:0}
+.form legend,.form .lab{display:block;font-weight:600;font-size:18px;margin-bottom:6px;padding:0}
+.req{font-weight:400;color:var(--soft)}
+.hint{display:block;color:var(--soft);font-size:15px;margin:-2px 0 8px}
+.field{margin:0 0 24px}
+.form input[type=text],.form input[type=url],.form select,.form textarea{display:block;width:100%;font:inherit;font-size:17px;min-height:50px;padding:10px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+.form textarea{min-height:130px;resize:vertical}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:17px;cursor:pointer}
+.opt input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink)}
+.err{color:var(--red);font-weight:600;margin:0 0 6px}
+.err::before{content:"⚠ ";}
+[aria-invalid=true]{border-color:var(--red)!important;border-width:3px!important}
+.inv,.form fieldset.inv{border-left:5px solid var(--red);padding-left:14px}
+.errsum{border:4px solid var(--red);padding:16px 20px;margin:24px 0;max-width:640px}
+.errsum h2{font-size:26px}
+.errsum ul{margin:8px 0 0;padding-left:20px}
+.errsum a{font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.privacy{font-size:15px;color:var(--soft);margin:16px 0}
+.form button{font:600 18px Barlow;min-height:52px;padding:0 28px;border:0;border-radius:6px;background:var(--ink);color:var(--yel);cursor:pointer}
+.form button[disabled]{opacity:.75;cursor:progress}
+.cf-turnstile{margin:8px 0 4px;min-height:65px}
+.done{border:4px solid var(--ink);background:var(--chip);padding:20px 24px;margin-top:28px;max-width:640px}
+.done h2{font-size:30px}
+
 footer{background:#141414;color:#f2ecd6;padding:32px max(5vw,16px);border-top:4px solid #ffd21f}
 footer .wrap{max-width:1240px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer p{margin:0;max-width:70ch}
