@@ -4,11 +4,12 @@
 // person (Cloudflare Turnstile), and files it as a GitHub issue in the site's repo, so
 // visitors don't need a GitHub account.
 //
-// Settings in the Cloudflare dashboard (Worker > Settings > Variables and Secrets):
+// Deployed from this folder via Cloudflare Workers Builds (see wrangler.jsonc).
+// Secrets in the Cloudflare dashboard (Worker > Settings > Variables and Secrets):
 //   GITHUB_TOKEN      (Secret)  fine-grained token: only this repo, Issues: Read and write
 //   TURNSTILE_SECRET  (Secret)  Turnstile widget secret key
-//   GITHUB_REPO       (Text)    LobsterDM/Independent-Cardiff
-//   ALLOWED_ORIGINS   (Text)    https://independentcardiff.co.uk
+//   GITHUB_REPO       (set in wrangler.jsonc)
+//   ALLOWED_ORIGINS   (set in wrangler.jsonc)
 //
 // No secrets live in this file. Submissions become PUBLIC issues, so the form collects no
 // personal contact details.

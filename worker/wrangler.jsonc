@@ -1,0 +1,14 @@
+// Cloudflare Workers Builds config for the suggestion relay.
+// In Cloudflare: Create application > import this repo, Root directory = worker.
+// Secrets (GITHUB_TOKEN, TURNSTILE_SECRET) are added in the dashboard, never here.
+{
+  "name": "independent-cardiff-suggest",
+  "main": "suggest-worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "vars": {
+    "GITHUB_REPO": "LobsterDM/Independent-Cardiff",
+    "ALLOWED_ORIGINS": "https://independentcardiff.co.uk"
+  },
+  "observability": { "enabled": true }
+}
