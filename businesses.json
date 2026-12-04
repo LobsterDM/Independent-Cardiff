@@ -18,8 +18,8 @@
       "living-wage": "Real Living Wage employer"
     },
     "suggest": {
-      "endpoint": "",
-      "turnstileSiteKey": ""
+      "endpoint": "https://independent-cardiff.russell-f94.workers.dev/",
+      "turnstileSiteKey": "0x4AAAAAAGgGPYkJS8YYXYiu"
     }
   },
   "businesses": [
