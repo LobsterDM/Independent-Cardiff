@@ -62,8 +62,11 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (request.method !== "POST") return json({ ok: false, error: "Use POST." }, 405, cors);
     if (!allowed.includes(origin)) return json({ ok: false, error: "Not allowed from this site." }, 403, cors);
-    if (!env.GITHUB_TOKEN || !env.TURNSTILE_SECRET || !env.GITHUB_REPO) {
-      return json({ ok: false, error: "The form isn't fully set up yet. Please try again later." }, 503, cors);
+    const missing = ["GITHUB_TOKEN", "TURNSTILE_SECRET", "GITHUB_REPO"].filter((k) => !env[k]);
+    if (missing.length) {
+      // Names only, never values, so the site owner can see what to fix.
+      console.log("Missing settings:", missing.join(", "));
+      return json({ ok: false, error: `The form isn't fully set up yet (missing: ${missing.join(", ")}). Please try again later.` }, 503, cors);
     }
 
     let data;
