@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent Cardiff</title>
+<meta name="description" content="A directory of Cardiff's local independent shops, restaurants, cafés and bars. No chains, no ratings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, civic, useful — a local phone book, not a review site
+   IDEA: the yellow pages directory: alphabetical, letter headers, dense columns
+   PICTURE: the directory itself; a row of arcade shopfronts drawn in the masthead
+   COLOUR and TYPE: phone-book yellow dominant, black ink, Welsh red accent; Barlow Condensed + Barlow
+   LAYOUT: yellow masthead with search and filters, A–Z strip, two-column listings, footer */
+:root{color-scheme:light dark;--yel:light-dark(#ffd21f,#2b2508);--paper:light-dark(#fffdf4,#15140e);--ink:light-dark(#141414,#f2ecd6);--soft:light-dark(#57534a,#bdb59c);--red:light-dark(#c8102e,#ff7b7b);--rule:light-dark(#e7dfc4,#3a3524);--chip:light-dark(#fff3b8,#2f2a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0}
+a{color:inherit}
+html{scroll-padding-top:80px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;box-shadow:0 0 0 6px var(--paper)}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-100px;z-index:20;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:6px;font-weight:600}
+.skip:focus{top:12px}
+@media (forced-colors:active){.cat,.tabs button[aria-pressed=true]{border:1px solid CanvasText}}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the listings</a>
+
+<style>
+.mast{background:var(--yel);padding:clamp(24px,4vw,48px) max(5vw,16px) 0;border-bottom:4px solid var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.mast h1{font-size:clamp(40px,7vw,64px);line-height:1;font-weight:800;letter-spacing:-.5px;text-wrap:balance}
+.cy{font-family:"Barlow Condensed";font-weight:600;font-size:20px;color:var(--soft);margin-top:4px}
+.lede{max-width:60ch;margin:12px 0 0;font-size:17px}
+.shops{width:300px;height:120px;display:block}
+@media(max-width:760px){.shops{display:none}.top{grid-template-columns:1fr}}
+.find{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:10px;margin:22px 0 14px}
+.find input::placeholder{color:var(--soft);opacity:1}
+.find input,.find select{font:inherit;font-size:17px;min-height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+@media(max-width:600px){.find{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-top:4px}
+.tabs button{font:600 18px "Barlow Condensed",sans-serif;min-height:46px;padding:0 18px;border:2px solid var(--ink);border-bottom:0;margin-right:-2px;background:transparent;color:var(--ink);border-radius:6px 6px 0 0;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+.tabs .n{font-weight:500;margin-left:6px}
+@media(max-width:600px){.tabs button{padding:0 12px;font-size:16px}}
+</style>
+<header class="mast">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Independent Cardiff</h1>
+        <div class="cy" lang="cy">Caerdydd Annibynnol</div>
+        <p class="lede">A directory of the city's local independent shops, restaurants, cafés and bars. No chains, and no star ratings: just who they are and where to find them.</p>
+      </div>
+      <svg class="shops" viewBox="0 0 300 120" aria-hidden="true">
+        <defs><g id="f"><rect x="0" y="22" width="56" height="98" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M4 22 Q28 -6 52 22" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><rect x="8" y="34" width="40" height="10" fill="var(--ink)"/><rect x="8" y="52" width="40" height="34" fill="var(--chip)" stroke="var(--ink)" stroke-width="2"/><rect x="20" y="92" width="16" height="28" fill="var(--ink)"/><path d="M8 47 h40" stroke="var(--red)" stroke-width="4"/></g></defs>
+        <use href="#f" x="2"/><use href="#f" x="62"/><use href="#f" x="122"/><use href="#f" x="182"/><use href="#f" x="242"/>
+      </svg>
+    </div>
+    <form class="find" role="search" onsubmit="return false">
+      <label class="sr" for="q">Search the directory</label>
+      <input id="q" type="search" placeholder="Search names, food, things to buy…" autocomplete="off" aria-describedby="count">
+      <label class="sr" for="area">Filter by area</label>
+      <select id="area"><option value="">All areas</option></select>
+    </form>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.az{display:flex;gap:2px;overflow-x:auto;flex:1}
+.az a{flex:none;min-width:30px;height:34px;display:grid;place-items:center;font:600 17px "Barlow Condensed";text-decoration:none;border-radius:4px}
+.az a:hover{background:var(--yel)}
+.az span{flex:none;min-width:30px;height:34px;display:grid;place-items:center;font:400 17px "Barlow Condensed";color:var(--soft)}
+.count{font-size:15px;color:var(--soft);white-space:nowrap}
+.tagnote{font-size:15px;white-space:nowrap}
+.tagnote button{font:inherit;border:0;background:var(--chip);color:var(--ink);border-radius:4px;padding:4px 10px;cursor:pointer;min-height:34px}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<div class="bar"><div class="wrap"><nav class="az" id="az" aria-label="Jump to letter"></nav><span class="tagnote" id="tagnote"></span><span class="count" id="count" role="status">Loading the directory…</span></div></div>
+
+<style>
+main{padding:clamp(20px,3vw,40px) max(5vw,16px) 48px}
+.list{columns:2 420px;column-gap:48px;column-rule:1px solid var(--rule)}
+.letter{break-after:avoid;font-size:44px;font-weight:800;line-height:1;color:var(--red);border-bottom:3px solid var(--ink);padding:8px 0 4px;margin:0 0 4px;scroll-margin-top:72px}
+.letter:first-child{padding-top:0}
+.biz{break-inside:avoid;padding:14px 0 16px;border-bottom:1px solid var(--rule)}
+.biz h3{font-size:25px;font-weight:800;line-height:1.1}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cat{font:600 14px Barlow;background:var(--ink);color:var(--yel);padding:1px 8px;border-radius:3px}
+.addr{font-weight:600;margin:4px 0}
+.desc{margin:4px 0 8px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags button{font:500 14px Barlow;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:20px;padding:4px 10px;min-height:32px;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-weight:600}
+.links a{text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.empty{max-width:520px;padding:40px 0}
+.empty h2{font-size:32px}
+.empty button{font:600 16px Barlow;margin-top:12px;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--yel);color:var(--ink);border-radius:6px;cursor:pointer}
+</style>
+<main id="main" tabindex="-1"><div class="wrap"><h2 class="sr">Listings</h2><div class="list" id="list"></div></div></main>
+
+<style>
+footer{background:#141414;color:#f2ecd6;padding:36px max(5vw,16px);border-top:4px solid #ffd21f}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+footer h2{font-size:26px;color:#ffd21f}
+footer p{margin:6px 0 0;max-width:60ch}
+footer a{color:#ffd21f;font-weight:600;text-decoration-thickness:2px;text-underline-offset:3px}
+footer :focus-visible{outline-color:#ffd21f;box-shadow:none}
+footer p.studio{grid-column:1/-1;max-width:none;border-top:1px solid #4a4530;padding-top:20px;margin:0}
+</style>
+<footer>
+  <div class="wrap">
+    <div><h2>Why no ratings?</h2><p>Star ratings are easy to game and easy to weaponise against small businesses. Every place here is listed because it's local and independent, not because of a score.</p></div>
+    <div><h2>Know one we've missed?</h2><p>This directory grows as new independents are found. If you know a Cardiff independent that belongs here, tell the site's editor.</p></div>
+    <div><h2>Always check before you go</h2><p>Small businesses move and change hours. Listings were last reviewed on <span id="updated">—</span>.</p></div>
+    <p class="studio">Site built and looked after by <a href="https://russelldavies.studio" target="_blank" rel="noopener">Russell Davies Studio<span class="sr"> (opens in a new tab)</span></a>: low-cost websites, maintenance and hosting for small businesses.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+let DATA=[],CATS={},state={cat:'',q:'',area:'',tag:''};
+
+const sortKey=n=>n.replace(/^the\s+/i,'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+const letterOf=n=>{const c=sortKey(n)[0]||'#';return /[A-Z]/.test(c)?c:'#'};
+
+function matches(b){
+  if(state.cat&&!b.categories.includes(state.cat))return false;
+  if(state.area&&b.area!==state.area)return false;
+  if(state.tag&&!(b.tags||[]).includes(state.tag))return false;
+  if(state.q){
+    const hay=[b.name,b.area,b.address,b.description,(b.tags||[]).join(' '),b.categories.map(c=>CATS[c]).join(' ')].join(' ').toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
+  }
+  return true;
+}
+
+function tabs(){
+  const base=DATA.filter(b=>(!state.area||b.area===state.area));
+  const opts=[['','All',base.length],...Object.entries(CATS).map(([k,v])=>[k,v,base.filter(b=>b.categories.includes(k)).length])];
+  $('tabs').innerHTML=opts.map(([k,v,n])=>`<button type="button" data-cat="${esc(k)}" aria-pressed="${state.cat===k}">${esc(v)}<span class="n"> ${n}<span class="sr"> businesses</span></span></button>`).join('');
+}
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+function render(){
+  const ae=document.activeElement,keepCat=ae&&ae.closest&&ae.closest('#tabs')?ae.dataset.cat:null;
+  tabs();
+  if(keepCat!==null)$('tabs').querySelector(`[data-cat="${CSS.escape(keepCat)}"]`)?.focus();
+  const rows=DATA.filter(matches).sort((a,b)=>sortKey(a.name).localeCompare(sortKey(b.name)));
+  $('count').textContent=`${rows.length} ${rows.length===1?'business':'businesses'}`;
+  $('tagnote').innerHTML=state.tag?`<button type="button" id="cleartag">Tag: ${esc(state.tag)} <span aria-hidden="true">✕</span><span class="sr">, clear this filter</span></button>`:'';
+  const letters=[...new Set(rows.map(b=>letterOf(b.name)))];
+  $('az').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(L=>letters.includes(L)?`<a href="#L-${L}" data-jump="L-${L}">${L}</a>`:`<span aria-hidden="true">${L}</span>`).join('');
+  if(!rows.length){
+    $('list').innerHTML=`<div class="empty"><h2>Nothing matches that yet</h2><p>Try a different word or area, or clear the filters. If you know an independent that should be here, let the editor know.</p><button type="button" id="reset">Clear all filters</button></div>`;
+    return;
+  }
+  let html='',cur='';
+  for(const b of rows){
+    const L=letterOf(b.name);
+    if(L!==cur){cur=L;html+=`<h2 class="letter" id="L-${L}" tabindex="-1">${L}</h2>`}
+    const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.name+', '+b.address);
+    const web=safeUrl(b.website),ig=b.instagram?'https://www.instagram.com/'+encodeURIComponent(String(b.instagram).replace(/^@/,''))+'/':'';
+    html+=`<article class="biz">
+      <h3>${esc(b.name)}</h3>
+      <div class="cats">${b.categories.map(c=>`<span class="cat">${esc(CATS[c]||c)}</span>`).join('')}</div>
+      <div class="addr">${esc(b.address)}</div>
+      <p class="desc">${esc(b.description)}</p>
+      ${(b.tags||[]).length?`<div class="tags" role="group" aria-label="Tags for ${esc(b.name)}">${b.tags.map(t=>`<button type="button" data-tag="${esc(t)}"><span class="sr">Show all tagged </span>${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="links">${ext(map,'Map',b.name)}${web?ext(web,'Website',b.name):''}${ig?ext(ig,'Instagram',b.name):''}${b.phone?`<a href="tel:${esc(String(b.phone).replace(/[^\d+]/g,''))}">${esc(b.phone)}</a>`:''}</div>
+    </article>`;
+  }
+  $('list').innerHTML=html;
+}
+
+function ext(u,label,name){return `<a href="${esc(u)}" target="_blank" rel="noopener">${label}<span class="sr"> for ${esc(name)} (opens in a new tab)</span></a>`}
+function fromHash(){const h=location.hash.slice(1);state.cat=CATS[h]?h:'';}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.cat;try{history.replaceState(null,'',state.cat?'#'+state.cat:location.pathname)}catch(_){};render()});
+$('q').addEventListener('input',e=>{state.q=e.target.value.trim();render()});
+$('area').addEventListener('change',e=>{state.area=e.target.value;try{localStorage.setItem('ic-area',state.area)}catch(_){};render()});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tag]');if(t){state.tag=t.dataset.tag;render();$('cleartag').focus();window.scrollTo({top:$('list').getBoundingClientRect().top+scrollY-90});return}
+  if(e.target.closest('#cleartag')){state.tag='';render();$('main').focus();return}
+  if(e.target.id==='reset'){state={cat:'',q:'',area:'',tag:''};$('q').value='';$('area').value='';render();$('q').focus();return}
+  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const h=document.getElementById(j.dataset.jump);if(h){h.scrollIntoView({behavior:calm.matches?'auto':'smooth'});h.focus({preventScroll:true})}}
+});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#L-'))return;fromHash();render()});
+
+fetch('businesses.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  CATS=d.meta.categories;DATA=d.businesses.filter(b=>b&&b.name&&Array.isArray(b.categories));
+  $('updated').textContent=new Date(d.meta.updated+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const areas=[...new Set(DATA.map(b=>b.area).filter(Boolean))].sort();
+  $('area').insertAdjacentHTML('beforeend',areas.map(a=>`<option>${esc(a)}</option>`).join(''));
+  try{const a=localStorage.getItem('ic-area');if(a&&areas.includes(a)){state.area=a;$('area').value=a}}catch(_){}
+  fromHash();render();
+}).catch(()=>{$('count').textContent='';$('list').innerHTML='<div class="empty"><h2>The directory couldn\'t load</h2><p>businesses.json needs to sit next to this page and be served over http(s). Opening the file straight from your computer will block it; use a local server or upload both files.</p></div>'});
+}
+</script>
+</body>
+</html>
