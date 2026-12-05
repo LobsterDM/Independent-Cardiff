@@ -18,7 +18,7 @@ body:
     attributes:
       label: What kind of business is it?
       multiple: true
-      options: [Shop / retail, Food shop or producer, Restaurant, Café, Bar, Pub, Takeaway, Music or arts venue, Hair & beauty, Repairs or services, "Hotel, B&B or guest house"]
+      options: [Shop / retail, Food shop or producer, Restaurant, Café, Bar, Pub, Takeaway, Music or arts venue, Hair & beauty, Repairs or services, Pets or vets, "Hotel, B&B or guest house"]
     validations:
       required: true
   - type: input

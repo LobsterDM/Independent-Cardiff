@@ -15,6 +15,7 @@
       "venue": "Music & arts venues",
       "hair-beauty": "Hair & beauty",
       "repairs": "Repairs & services",
+      "pets": "Pets & vets",
       "accommodation": "Hotels, B&Bs & guest houses"
     },
     "features": {
@@ -56,7 +57,8 @@
         "label": "Services",
         "categories": [
           "hair-beauty",
-          "repairs"
+          "repairs",
+          "pets"
         ]
       },
       "stay": {
@@ -186,6 +188,12 @@
     {"id": "the-riverhouse", "name": "The Riverhouse", "tags": ["b&b", "budget", "guest kitchen", "riverside"], "area": "Riverside", "address": "59 Fitzhamon Embankment, Cardiff CF11 6AN", "description": "Family-run B&B by the Taff, run by a brother and sister, with a shared guest kitchen and the stadium just across the river.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
     {"id": "number-one-hundred", "name": "Number One Hundred", "tags": ["b&b", "boutique", "edwardian"], "area": "Adamsdown", "address": "100 Newport Road, Cardiff", "description": "Family-owned seven-room B&B in an Edwardian terrace on Newport Road, a short walk from the city centre.", "notes": "Confirm postcode.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
     {"id": "ty-rosa", "name": "Ty Rosa", "tags": ["guest house", "lgbtq+", "victorian"], "area": "Grangetown", "address": "118 Clive Street, Cardiff CF11 7JE", "description": "Gay-run Victorian guest house in Grangetown (Tŷ Rosa means 'pink house'), welcoming to everyone.", "notes": "Also trades as Tyrosa Rooms.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
-    {"id": "coal-exchange-hotel", "name": "The Coal Exchange Hotel", "tags": ["hotel", "historic building", "grade ii listed", "cardiff bay"], "area": "Cardiff Bay", "address": "The Exchange Building, Mount Stuart Square, Cardiff", "description": "Hotel inside the grand Victorian Coal Exchange, once the hub of the world's coal trade.", "notes": "Reopened March 2024 under Cardiff-based freeholder Eden Grove after closures; confirm still trading on each check.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"}
+    {"id": "coal-exchange-hotel", "name": "The Coal Exchange Hotel", "tags": ["hotel", "historic building", "grade ii listed", "cardiff bay"], "area": "Cardiff Bay", "address": "The Exchange Building, Mount Stuart Square, Cardiff", "description": "Hotel inside the grand Victorian Coal Exchange, once the hub of the world's coal trade.", "notes": "Reopened March 2024 under Cardiff-based freeholder Eden Grove after closures; confirm still trading on each check.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "creeds-dog-grooming", "name": "Creed's Dog Grooming", "categories": ["pets"], "tags": ["dog grooming", "puppy grooms", "spa", "cowbridge road east"], "area": "Canton", "address": "444 Cowbridge Road East, Cardiff CF5 1BJ", "phone": "029 2056 0600", "description": "Dog grooming salon near Victoria Park offering full grooms, puppy grooms and spa packages with natural shampoos.", "notes": "Instagram handle shown on the shop window (looks like @creedsdoggrooming); confirm before adding. Russell photographed the shopfront 5 Dec 2026.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "bridges-veterinary-surgery", "name": "Bridges Veterinary Surgery", "categories": ["pets"], "tags": ["vet", "small animals", "exotics"], "area": "Morganstown", "address": "Ty-Nant Road, Cardiff CF15 8LB", "website": "https://www.bridgesvets.co.uk/", "phone": "029 2084 2440", "description": "Independent vet practice owned by Mark and Rachel Bridges, caring for small animals and exotic pets for more than 20 years.", "notes": "No street number on their site.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "origin-vets-clinic", "name": "Origin Vets Clinic", "categories": ["pets"], "tags": ["vet", "rabbits", "cats", "exotic pets", "reptiles", "birds"], "area": "Pentwyn", "address": "Unit 13 River Bridge Business Park, Cardiff CF23 9FP", "website": "https://www.originvetsclinic.co.uk/", "description": "Locally owned vet clinic dedicated to rabbits, cats, small mammals and exotic pets, with separate wards for each.", "notes": "Phone shows as 029 2236 2166 on site but tel: link says 02920 362166; confirm. Confirm area (Pentwyn/Llanedeyrn).", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "teulu-vets", "name": "Teulu Vets", "categories": ["pets"], "tags": ["vet", "dogs", "cats", "affordable"], "area": "Grangetown", "address": "Cardiff Dogs Home, Westpoint Industrial Estate, Penarth Road, Cardiff CF11 8JQ", "website": "https://www.teuluvets.co.uk/", "description": "Affordable vet practice for cats and dogs based at Cardiff Dogs Home, set up with The Rescue Hotel charity.", "notes": "Independence from directory listings plus 2021 launch news; confirm current ownership.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "cardiff-veterinary-centre", "name": "Cardiff Veterinary Centre", "categories": ["pets"], "tags": ["vet", "small animals", "24-hour", "emergency"], "area": "Grangetown", "address": "Unit 2 Link Trade Park, Penarth Road, Cardiff CF11 8TQ", "website": "https://cardiffvetcentre.com/", "phone": "029 2002 3800", "description": "Independent small-animal vet practice open around the clock, with emergency care in house.", "notes": "Operated by Cardiff Pet Group Ltd (registered office in London); self-describes as independent. Confirm.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "stone-court-vets", "name": "Stone Court Vets", "categories": ["pets"], "tags": ["vet", "dogs", "cats", "rabbits", "small animals"], "area": "Lisvane", "address": "Mill Farm Industrial Estate, St Mellons Road, Cardiff CF14 0SH", "phone": "029 2000 1314", "description": "Independent, vet-owned practice in north-east Cardiff treating dogs, cats, rabbits and other small pets.", "notes": "Confirm area name and website.", "added": "2026-12-05", "checked": "2026-12-05"}
   ]
 }
