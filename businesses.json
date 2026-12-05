@@ -14,7 +14,8 @@
       "food-shop": "Food shops & producers",
       "venue": "Music & arts venues",
       "hair-beauty": "Hair & beauty",
-      "repairs": "Repairs & services"
+      "repairs": "Repairs & services",
+      "accommodation": "Hotels, B&Bs & guest houses"
     },
     "features": {
       "step-free": "Step-free access",
@@ -56,6 +57,12 @@
         "categories": [
           "hair-beauty",
           "repairs"
+        ]
+      },
+      "stay": {
+        "label": "Stay",
+        "categories": [
+          "accommodation"
         ]
       }
     }
@@ -170,6 +177,15 @@
     {"id": "souvlike", "name": "SouvLike", "categories": ["restaurant", "takeaway"], "tags": ["greek", "souvlaki", "gyros", "city road"], "area": "Roath", "address": "171 City Road, Cardiff CF24 3JB", "description": "Family-run Greek grill on City Road for souvlaki, gyros and platters, to eat in or take away.", "added": "2026-12-05", "checked": "2026-12-05"},
     {"id": "mezza-luna", "name": "Mezza Luna", "categories": ["restaurant"], "tags": ["lebanese", "moroccan", "mezze", "city road"], "area": "Roath", "address": "159 City Road, Cardiff CF24 3BQ", "description": "Family-run Lebanese and Moroccan restaurant on City Road, opposite the Roath Park pub.", "notes": "Listings still show it open (evenings); one old listing said temporarily closed. Confirm on next check.", "added": "2026-12-05", "checked": "2026-12-05"},
     {"id": "a-pin-of-salt", "name": "A Pin of Salt", "categories": ["restaurant"], "tags": ["italian", "pasta", "desserts", "city road"], "area": "Roath", "address": "12 City Road, Cardiff CF24 3DL", "description": "Italian restaurant at the top of City Road making its own pasta and desserts.", "notes": "Independence assumed from chef-led single site; confirm.", "added": "2026-12-05", "checked": "2026-12-05"},
-    {"id": "greek-village", "name": "Greek Village", "categories": ["restaurant", "takeaway"], "tags": ["greek", "souvlaki", "gyros", "chippy lane"], "area": "City Centre", "address": "21 Caroline Street, Cardiff CF10 1FG", "description": "Greek grill on Chippy Lane (formerly SouvLike's second branch) with gyros, souvlaki and platters; also in Birchgrove.", "added": "2026-12-05", "checked": "2026-12-05"}
+    {"id": "greek-village", "name": "Greek Village", "categories": ["restaurant", "takeaway"], "tags": ["greek", "souvlaki", "gyros", "chippy lane"], "area": "City Centre", "address": "21 Caroline Street, Cardiff CF10 1FG", "description": "Greek grill on Chippy Lane (formerly SouvLike's second branch) with gyros, souvlaki and platters; also in Birchgrove.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "lincoln-house-hotel", "name": "Lincoln House Hotel", "tags": ["hotel", "victorian townhouse", "welsh breakfast", "parking", "cathedral road"], "area": "Pontcanna", "address": "118-120 Cathedral Road, Cardiff CF11 9LQ", "description": "Family-run hotel in two joined Victorian townhouses on Cathedral Road, with a full Welsh breakfast and on-site parking.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "no-73-by-coffi-co", "name": "No. 73 by Coffi Co", "tags": ["boutique hotel", "victorian townhouse", "coffee", "cathedral road"], "area": "Pontcanna", "address": "73 Cathedral Road, Cardiff CF11 9HE", "description": "Boutique rooms in a restored Victorian corner house, run by Cardiff café group Coffi Co, with its coffee shop downstairs.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "cathedral-64", "name": "Cathedral 64", "tags": ["b&b", "boutique", "welsh breakfast", "cathedral road"], "area": "Pontcanna", "address": "64 Cathedral Road, Cardiff CF11 9LL", "description": "Two-room boutique B&B in its owners' Victorian home, with a welcome drink on arrival and a Welsh breakfast.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "church-guest-house", "name": "Church Guest House", "tags": ["guest house", "b&b", "cathedral road"], "area": "Pontcanna", "address": "109 Cathedral Road, Cardiff CF11 9PH", "description": "Long-established family-run guest house on Cathedral Road, a walk from the stadium and city centre.", "notes": "Confirm still trading under this name.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "elgano-guest-house", "name": "Elgano Guest House", "tags": ["guest house", "cathedral road"], "area": "Pontcanna", "address": "58 Cathedral Road, Cardiff CF11 9LL", "description": "Guest house on Cathedral Road, about 15 minutes' walk from the city centre and stadium.", "notes": "Independence assumed (single site); confirm.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "the-riverhouse", "name": "The Riverhouse", "tags": ["b&b", "budget", "guest kitchen", "riverside"], "area": "Riverside", "address": "59 Fitzhamon Embankment, Cardiff CF11 6AN", "description": "Family-run B&B by the Taff, run by a brother and sister, with a shared guest kitchen and the stadium just across the river.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "number-one-hundred", "name": "Number One Hundred", "tags": ["b&b", "boutique", "edwardian"], "area": "Adamsdown", "address": "100 Newport Road, Cardiff", "description": "Family-owned seven-room B&B in an Edwardian terrace on Newport Road, a short walk from the city centre.", "notes": "Confirm postcode.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "ty-rosa", "name": "Ty Rosa", "tags": ["guest house", "lgbtq+", "victorian"], "area": "Grangetown", "address": "118 Clive Street, Cardiff CF11 7JE", "description": "Gay-run Victorian guest house in Grangetown (Tŷ Rosa means 'pink house'), welcoming to everyone.", "notes": "Also trades as Tyrosa Rooms.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "coal-exchange-hotel", "name": "The Coal Exchange Hotel", "tags": ["hotel", "historic building", "grade ii listed", "cardiff bay"], "area": "Cardiff Bay", "address": "The Exchange Building, Mount Stuart Square, Cardiff", "description": "Hotel inside the grand Victorian Coal Exchange, once the hub of the world's coal trade.", "notes": "Reopened March 2024 under Cardiff-based freeholder Eden Grove after closures; confirm still trading on each check.", "categories": ["accommodation"], "added": "2026-12-05", "checked": "2026-12-05"}
   ]
 }

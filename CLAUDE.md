@@ -26,7 +26,8 @@ or "remove X, it's closed".
 - Only local independent businesses in Cardiff. No chains (a small Cardiff/Welsh group of a
   few sites is fine). Categories (meta.categories) sit in groups (meta.groups):
   Eat & drink = restaurant, cafe, bar, pub, takeaway; Shop = retail, food-shop;
-  Culture & going out = venue; Services = hair-beauty, repairs. A new category must be added to
+  Culture & going out = venue; Services = hair-beauty, repairs; Stay = accommodation (hotels, B&Bs, guest houses;
+  no Airbnb-style lets or booking-site-only listings, never link to booking sites). A new category must be added to
   meta.categories, one meta.groups entry, SCHEMA_TYPE in build.py, the form list in build.py,
   CATEGORIES in worker/suggest-worker.js and the issue template.
 - Never add ratings, review scores or review quotes.

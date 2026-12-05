@@ -22,7 +22,7 @@ SUGGEST_GH = REPO + "/issues/new?template=suggest-business.yml"
 SUGGEST_CFG = META.get("suggest", {})
 SCHEMA_TYPE = {"restaurant": "Restaurant", "cafe": "CafeOrCoffeeShop", "bar": "BarOrPub", "pub": "BarOrPub", "retail": "Store",
                "takeaway": "FoodEstablishment", "food-shop": "Store", "venue": "EntertainmentBusiness",
-               "hair-beauty": "HealthAndBeautyBusiness", "repairs": "LocalBusiness"}
+               "hair-beauty": "HealthAndBeautyBusiness", "repairs": "LocalBusiness", "accommodation": "LodgingBusiness"}
 
 # Basic sanity checks so a bad edit fails loudly instead of publishing broken pages.
 ids = [b["id"] for b in BIZ]
@@ -199,7 +199,7 @@ if SUGGEST_CFG.get("endpoint") and SUGGEST_CFG.get("turnstileSiteKey"):
     opts = "".join(f'<option value="{h(b["id"])}">{h(b["name"])} ({h(b["area"])})</option>'
                    for b in sorted(BIZ, key=lambda x: x["name"].lower()))
     cats = "".join(f'<label class="opt"><input type="checkbox" name="categories" value="{h(c)}"> <span>{h(c)}</span></label>'
-                   for c in ["Shop / retail", "Food shop or producer", "Restaurant", "Café", "Bar", "Pub", "Takeaway", "Music or arts venue", "Hair & beauty", "Repairs or services"])
+                   for c in ["Shop / retail", "Food shop or producer", "Restaurant", "Café", "Bar", "Pub", "Takeaway", "Music or arts venue", "Hair & beauty", "Repairs or services", "Hotel, B&B or guest house"])
     changes = "".join(f'<option>{h(c)}</option>' for c in ["It has closed", "It has moved", "Details are wrong", "It is part of a chain", "Something else"])
     body = f"""<h1 class="title">Suggest a business</h1>
 <p class="lede">Know a local independent business in Cardiff that should be listed, from shops and cafés to pubs, venues and repairers? Or spotted something out of date? Tell us here. You don't need an account.</p>
