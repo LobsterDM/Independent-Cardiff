@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping! We list **local, independent** shops, restaurants, cafés, bars and takeaways in Cardiff. No chains, and we never show ratings.
+        Thanks for helping! We list **local, independent** shops, food and drink, venues and services in Cardiff. No chains, and we never show ratings.
   - type: input
     id: name
     attributes:
@@ -18,7 +18,7 @@ body:
     attributes:
       label: What kind of business is it?
       multiple: true
-      options: [Shop / retail, Restaurant, Café, Bar, Takeaway]
+      options: [Shop / retail, Food shop or producer, Restaurant, Café, Bar, Pub, Takeaway, Music or arts venue, Hair & beauty, Repairs or services]
     validations:
       required: true
   - type: input

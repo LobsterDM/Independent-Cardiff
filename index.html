@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Independent Cardiff: local independent shops, restaurants, cafés, bars and takeaways</title>
-<meta name="description" content="A directory of Cardiff's local independent shops, restaurants, cafés, bars and takeaways. No chains, no ratings.">
+<title>Independent Cardiff: local independent shops, food and drink, venues and services</title>
+<meta name="description" content="A directory of Cardiff's local independent shops, food and drink, venues and services. No chains, no ratings.">
 <link rel="canonical" href="https://independentcardiff.co.uk/">
-<meta property="og:title" content="Independent Cardiff"><meta property="og:description" content="A directory of Cardiff's local independent shops, restaurants, cafés, bars and takeaways. No chains, no ratings.">
+<meta property="og:title" content="Independent Cardiff"><meta property="og:description" content="A directory of Cardiff's local independent shops, food and drink, venues and services. No chains, no ratings.">
 <meta property="og:url" content="https://independentcardiff.co.uk/"><meta property="og:type" content="website"><meta property="og:site_name" content="Independent Cardiff">
 <link rel="alternate" type="application/rss+xml" title="Independent Cardiff: recently added" href="https://independentcardiff.co.uk/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Independent Cardiff","alternateName":"Caerdydd Annibynnol","url":"https://independentcardiff.co.uk/","description":"A directory of Cardiff's local independent shops, restaurants, cafés, bars and takeaways.","potentialAction":{"@type":"SearchAction","target":"https://independentcardiff.co.uk/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Independent Cardiff","alternateName":"Caerdydd Annibynnol","url":"https://independentcardiff.co.uk/","description":"A directory of Cardiff's local independent shops, food and drink, venues and services.","potentialAction":{"@type":"SearchAction","target":"https://independentcardiff.co.uk/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <script data-goatcounter="https://independentcardiff.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ html{scroll-padding-top:80px}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:absolute;left:16px;top:-100px;z-index:20;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:6px;font-weight:600}
 .skip:focus{top:12px}
-@media (forced-colors:active){.cat,.tabs button[aria-pressed=true]{border:1px solid CanvasText}}
+@media (forced-colors:active){.cat,.tabs button[aria-pressed=true],.subs button[aria-pressed=true]{border:1px solid CanvasText}}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -68,7 +68,7 @@ html{scroll-padding-top:80px}
       <div>
         <h1>Independent Cardiff</h1>
         <div class="cy" lang="cy">Caerdydd Annibynnol</div>
-        <p class="lede">A directory of the city's local independent shops, restaurants, cafés, bars and takeaways. No chains, and no star ratings: just who they are and where to find them.</p>
+        <p class="lede">A directory of the city's local independent shops, food and drink, venues and services. No chains, and no star ratings: just who they are and where to find them.</p>
         <nav aria-label="Main"><ul class="mnav"><li><a href="collections/">Collections</a></li><li><a href="new/">Recently added</a></li><li><a href="suggest/">Suggest a business</a></li></ul></nav>
       </div>
       <svg class="shops" viewBox="0 0 360 132" aria-hidden="true">
@@ -109,7 +109,7 @@ html{scroll-padding-top:80px}
       <select id="area"><option value="">All areas</option></select>
     </form>
     <div class="feats" id="feats" role="group" aria-label="Filter by what you need" hidden></div>
-    <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by type of business"></div>
   </div>
 </header>
 
@@ -144,11 +144,16 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px) 48px}
 .tags button{font:500 14px Barlow;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:20px;padding:4px 10px;min-height:32px;cursor:pointer}
 .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-weight:600}
 .links a{text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.subs[hidden]{display:none}
+.subs button{font:600 16px Barlow;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);cursor:pointer}
+.subs button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+.subs .n{font-weight:500;margin-left:4px}
 .empty{max-width:520px;padding:40px 0}
 .empty h2{font-size:32px}
 .empty button{font:600 16px Barlow;margin-top:12px;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--yel);color:var(--ink);border-radius:6px;cursor:pointer}
 </style>
-<main id="main" tabindex="-1"><div class="wrap"><h2 class="sr">Listings</h2><div class="list" id="list"></div></div></main>
+<main id="main" tabindex="-1"><div class="wrap"><div class="subs" id="subs" role="group" hidden></div><h2 class="sr">Listings</h2><div class="list" id="list"></div></div></main>
 
 <style>
 .explore{background:var(--chip);border-top:4px solid var(--ink);padding:clamp(28px,4vw,56px) max(5vw,16px)}
@@ -200,7 +205,8 @@ footer p.studio{grid-column:1/-1;max-width:none;border-top:1px solid #4a4530;pad
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
-let DATA=[],CATS={},FEATS={},META={},state={cat:'',q:'',area:'',tag:'',feat:''};
+let DATA=[],CATS={},GROUPS={},FEATS={},META={},state={group:'',cat:'',q:'',area:'',tag:'',feat:''};
+const groupOf=c=>Object.keys(GROUPS).find(g=>GROUPS[g].categories.includes(c))||'';
 const SUGGEST='suggest/';
 const track=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(_){}};
 
@@ -209,6 +215,7 @@ const letterOf=n=>{const c=sortKey(n)[0]||'#';return /[A-Z]/.test(c)?c:'#'};
 
 function matches(b){
   if(state.cat&&!b.categories.includes(state.cat))return false;
+  if(!state.cat&&state.group&&!b.categories.some(c=>GROUPS[state.group].categories.includes(c)))return false;
   if(state.area&&b.area!==state.area)return false;
   if(state.tag&&!(b.tags||[]).includes(state.tag))return false;
   if(state.feat&&!(b.features||[]).includes(state.feat))return false;
@@ -219,10 +226,18 @@ function matches(b){
   return true;
 }
 
+// Top row: broad groups. Second row (#subs): the categories inside the chosen group.
 function tabs(){
   const base=DATA.filter(b=>(!state.area||b.area===state.area));
-  const opts=[['','All',base.length],...Object.entries(CATS).map(([k,v])=>[k,v,base.filter(b=>b.categories.includes(k)).length])];
-  $('tabs').innerHTML=opts.map(([k,v,n])=>`<button type="button" data-cat="${esc(k)}" aria-pressed="${state.cat===k}">${esc(v)}<span class="n"> ${n}<span class="sr"> businesses</span></span></button>`).join('');
+  const inGroup=g=>base.filter(b=>b.categories.some(c=>GROUPS[g].categories.includes(c))).length;
+  const opts=[['','All',base.length],...Object.entries(GROUPS).map(([k,g])=>[k,g.label,inGroup(k)])];
+  $('tabs').innerHTML=opts.map(([k,v,n])=>`<button type="button" data-group="${esc(k)}" aria-pressed="${state.group===k}">${esc(v)}<span class="n"> ${n}<span class="sr"> businesses</span></span></button>`).join('');
+  const g=GROUPS[state.group];
+  $('subs').hidden=!g||g.categories.length<2;
+  if(!g||g.categories.length<2){$('subs').innerHTML='';return}
+  $('subs').setAttribute('aria-label','Filter '+g.label+' by type');
+  const subs=[['','All '+g.label.toLowerCase(),inGroup(state.group)],...g.categories.map(c=>[c,CATS[c],base.filter(b=>b.categories.includes(c)).length])];
+  $('subs').innerHTML=subs.map(([k,v,n])=>`<button type="button" data-cat="${esc(k)}" aria-pressed="${state.cat===k}">${esc(v)}<span class="n"> ${n}<span class="sr"> businesses</span></span></button>`).join('');
 }
 
 // Feature filters only appear once at least 3 listings have that feature recorded.
@@ -234,9 +249,10 @@ function feats(){
 
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 function render(){
-  const ae=document.activeElement,keepCat=ae&&ae.closest&&ae.closest('#tabs')?ae.dataset.cat:null,keepFeat=ae&&ae.closest&&ae.closest('#feats')?ae.dataset.feat:null;
+  const ae=document.activeElement,keepGroup=ae&&ae.closest&&ae.closest('#tabs')?ae.dataset.group:null,keepCat=ae&&ae.closest&&ae.closest('#subs')?ae.dataset.cat:null,keepFeat=ae&&ae.closest&&ae.closest('#feats')?ae.dataset.feat:null;
   tabs();feats();
-  if(keepCat!==null)$('tabs').querySelector(`[data-cat="${CSS.escape(keepCat)}"]`)?.focus();
+  if(keepGroup!==null)$('tabs').querySelector(`[data-group="${CSS.escape(keepGroup)}"]`)?.focus();
+  if(keepCat!==null)$('subs').querySelector(`[data-cat="${CSS.escape(keepCat)}"]`)?.focus();
   if(keepFeat!==null)$('feats').querySelector(`[data-feat="${CSS.escape(keepFeat)}"]`)?.focus();
   const rows=DATA.filter(matches).sort((a,b)=>sortKey(a.name).localeCompare(sortKey(b.name)));
   $('count').textContent=`${rows.length} ${rows.length===1?'business':'businesses'}`;
@@ -266,9 +282,12 @@ function render(){
 }
 
 function ext(u,label,name){return `<a href="${esc(u)}" target="_blank" rel="noopener">${label}<span class="sr"> for ${esc(name)} (opens in a new tab)</span></a>`}
-function fromHash(){const h=location.hash.slice(1);state.cat=CATS[h]?h:'';}
+function setFrom(v){if(GROUPS[v]){state.group=v;state.cat=''}else if(CATS[v]){state.cat=v;state.group=groupOf(v)}else{state.group='';state.cat=''}}
+function fromHash(){setFrom(location.hash.slice(1))}
+function syncHash(){const h=state.cat||state.group;try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}}
 
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.cat;try{history.replaceState(null,'',state.cat?'#'+state.cat:location.pathname)}catch(_){};render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.group=b.dataset.group;state.cat='';syncHash();render()});
+$('subs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.cat;syncHash();render()});
 let qTimer;
 $('q').addEventListener('input',e=>{state.q=e.target.value.trim();render();clearTimeout(qTimer);
   qTimer=setTimeout(()=>{const q=state.q.toLowerCase();if(q.length>=3)track('search/'+q,'Search: '+q)},1500)});
@@ -277,7 +296,7 @@ $('area').addEventListener('change',e=>{state.area=e.target.value;try{localStora
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tag]');if(t){state.tag=t.dataset.tag;track('tag/'+state.tag,'Tag: '+state.tag);render();$('cleartag').focus();window.scrollTo({top:$('list').getBoundingClientRect().top+scrollY-90});return}
   if(e.target.closest('#cleartag')){state.tag='';render();$('main').focus();return}
-  if(e.target.id==='reset'){state={cat:'',q:'',area:'',tag:'',feat:''};$('q').value='';$('area').value='';render();$('q').focus();return}
+  if(e.target.id==='reset'){state={group:'',cat:'',q:'',area:'',tag:'',feat:''};$('q').value='';$('area').value='';render();$('q').focus();return}
   const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const h=document.getElementById(j.dataset.jump);if(h){h.scrollIntoView({behavior:calm.matches?'auto':'smooth'});h.focus({preventScroll:true})}}
 });
 fetch('collections.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{collections:[]}).then(c=>{
@@ -286,7 +305,7 @@ fetch('collections.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{collections:
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#L-'))return;fromHash();render()});
 
 fetch('businesses.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  META=d.meta;CATS=d.meta.categories;FEATS=d.meta.features||{};DATA=d.businesses.filter(b=>b&&b.name&&Array.isArray(b.categories));
+  META=d.meta;CATS=d.meta.categories;GROUPS=d.meta.groups||{};FEATS=d.meta.features||{};DATA=d.businesses.filter(b=>b&&b.name&&Array.isArray(b.categories));
   $('updated').textContent=new Date(d.meta.updated+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const areas=[...new Set(DATA.map(b=>b.area).filter(Boolean))].sort();
   $('area').insertAdjacentHTML('beforeend',areas.map(a=>`<option>${esc(a)}</option>`).join(''));
@@ -297,7 +316,7 @@ fetch('businesses.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.
   if(P.get('tag'))state.tag=P.get('tag');
   if(P.get('area')&&areas.includes(P.get('area'))){state.area=P.get('area');$('area').value=state.area}
   if(P.get('feature')&&FEATS[P.get('feature')])state.feat=P.get('feature');
-  fromHash();if(CATS[P.get('cat')])state.cat=P.get('cat');
+  fromHash();if(GROUPS[P.get('group')])setFrom(P.get('group'));if(CATS[P.get('cat')])setFrom(P.get('cat'));
   render();
   // Recently added: only businesses added after launch day.
   const fresh=DATA.filter(b=>b.added>(META.launched||'')).sort((a,b)=>b.added.localeCompare(a.added)||a.name.localeCompare(b.name)).slice(0,6);

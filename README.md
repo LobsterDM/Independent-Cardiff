@@ -1,6 +1,6 @@
 # Independent Cardiff
 
-A yellow-pages style directory of Cardiff's local independent shops, restaurants, cafés, bars and takeaways.
+A yellow-pages style directory of Cardiff's local independent shops, food and drink, venues and services.
 No chains, no ratings.
 
 - `index.html`: searchable directory (search, category, area and feature filters, A–Z). WCAG 2.2 AA.

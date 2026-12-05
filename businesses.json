@@ -1,15 +1,20 @@
 {
   "meta": {
     "title": "Independent Cardiff",
-    "updated": "2026-12-04",
+    "updated": "2026-12-05",
     "launched": "2026-12-04",
     "site": "https://independentcardiff.co.uk",
     "categories": {
-      "retail": "Shops & retail",
       "restaurant": "Restaurants",
       "cafe": "Cafés",
       "bar": "Bars",
-      "takeaway": "Takeaways"
+      "pub": "Pubs",
+      "takeaway": "Takeaways",
+      "retail": "Shops & retail",
+      "food-shop": "Food shops & producers",
+      "venue": "Music & arts venues",
+      "hair-beauty": "Hair & beauty",
+      "repairs": "Repairs & services"
     },
     "features": {
       "step-free": "Step-free access",
@@ -21,24 +26,56 @@
     "suggest": {
       "endpoint": "https://independent-cardiff.russell-f94.workers.dev/",
       "turnstileSiteKey": "0x4AAAAAAGgGPYkJS8YYXYiu"
+    },
+    "groups": {
+      "eat-drink": {
+        "label": "Eat & drink",
+        "categories": [
+          "restaurant",
+          "cafe",
+          "bar",
+          "pub",
+          "takeaway"
+        ]
+      },
+      "shop": {
+        "label": "Shop",
+        "categories": [
+          "retail",
+          "food-shop"
+        ]
+      },
+      "culture": {
+        "label": "Culture & going out",
+        "categories": [
+          "venue"
+        ]
+      },
+      "services": {
+        "label": "Services",
+        "categories": [
+          "hair-beauty",
+          "repairs"
+        ]
+      }
     }
   },
   "businesses": [
     {"id": "spillers-records", "name": "Spillers Records", "categories": ["retail"], "tags": ["records", "vinyl", "music", "gig tickets"], "area": "City Centre", "address": "27 Morgan Arcade, Cardiff CF10 1AF", "description": "Founded in 1894 and recognised as the oldest record shop in the world. Two floors of vinyl and CDs, plus in-store performances.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "troutmark-books", "name": "Troutmark Books", "categories": ["retail"], "tags": ["books", "second-hand"], "area": "City Centre", "address": "39-43 Castle Arcade, Cardiff CF10 1BW", "website": "https://troutmarkbooks.com", "description": "Floor-to-ceiling second-hand bookshop in Castle Arcade, neatly sorted by subject.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "love-stories", "name": "Love Stories", "categories": ["retail"], "tags": ["books", "romance", "gifts"], "area": "City Centre", "address": "Castle Arcade, Cardiff", "description": "Wales' first romance-only bookshop, opened in December 2025, with special editions, candles, stickers and totes.", "added": "2026-12-04", "checked": "2026-12-04"},
-    {"id": "ty-caws", "name": "Tŷ Caws", "categories": ["retail", "bar"], "tags": ["cheese", "welsh produce", "deli", "wine", "tastings"], "area": "City Centre", "address": "Castle Arcade, Cardiff", "description": "Welsh cheese and produce shop that also runs tastings and wine-bar evenings.", "added": "2026-12-04", "checked": "2026-12-04"},
-    {"id": "wallys-deli", "name": "Wally's Delicatessen & Kaffeehaus", "categories": ["retail", "cafe"], "tags": ["deli", "cheese", "imported food", "welsh ales", "viennese cafe"], "area": "City Centre", "address": "38-42 Royal Arcade, Cardiff CF10 1AE", "description": "Long-running family deli in the Royal Arcade with a Viennese-style kaffeehaus upstairs.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "ty-caws", "name": "Tŷ Caws", "categories": ["food-shop", "bar"], "tags": ["cheese", "welsh produce", "deli", "wine", "tastings"], "area": "City Centre", "address": "Castle Arcade, Cardiff", "description": "Welsh cheese and produce shop that also runs tastings and wine-bar evenings.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "wallys-deli", "name": "Wally's Delicatessen & Kaffeehaus", "categories": ["food-shop", "cafe"], "tags": ["deli", "cheese", "imported food", "welsh ales", "viennese cafe"], "area": "City Centre", "address": "38-42 Royal Arcade, Cardiff CF10 1AE", "description": "Long-running family deli in the Royal Arcade with a Viennese-style kaffeehaus upstairs.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "castle-welsh-crafts", "name": "Castle Welsh Crafts", "categories": ["retail"], "tags": ["welsh gifts", "lovespoons", "cards"], "area": "City Centre", "address": "1-3 Castle Street, Cardiff", "description": "Opposite the castle; known for handcrafted lovespoons and a big range of Welsh gifts and cards.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "wellfield-bookshop", "name": "The Wellfield Bookshop", "categories": ["retail"], "tags": ["books", "new books", "children's books"], "area": "Roath", "address": "16 Wellfield Road, Roath, Cardiff", "description": "Neighbourhood bookshop selling new books for all ages, plus cards and bookish gifts.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "kellys-records", "name": "Kelly's Records", "categories": ["retail"], "tags": ["records", "vinyl", "cds", "collectables"], "area": "City Centre", "address": "Cardiff Central Market, Cardiff", "description": "Market-hall record stall for vinyl, CDs and rare collectable music.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "cant-a-mil", "name": "Cant a Mil", "categories": ["retail"], "tags": ["welsh language", "books", "cards", "gifts"], "area": "Heath", "address": "100 Whitchurch Road, Heath, Cardiff", "description": "Welsh-language bookshop with cards and gifts.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "hobos", "name": "Hobo's", "categories": ["retail"], "tags": ["vintage", "clothing", "60s", "70s"], "area": "City Centre", "address": "Morgan Arcade, Cardiff", "description": "Vintage clothing and accessories with a 1960s and 70s lean.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "welcome-things", "name": "Welcome Things", "categories": ["retail"], "tags": ["gifts", "collectables"], "area": "City Centre", "address": "Cardiff city centre arcades", "description": "Bright, playful independent gift shop popular with lunchtime browsers and collectors.", "added": "2026-12-04", "checked": "2026-12-04", "notes": "Confirm exact arcade/unit."},
-    {"id": "khione", "name": "Khione", "categories": ["retail", "cafe"], "tags": ["deli", "sicilian", "italian"], "area": "City Centre", "address": "Duke Street Arcade, Cardiff", "description": "Deli and café bringing Sicilian food to the Castle Quarter.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "khione", "name": "Khione", "categories": ["food-shop", "cafe"], "tags": ["deli", "sicilian", "italian"], "area": "City Centre", "address": "Duke Street Arcade, Cardiff", "description": "Deli and café bringing Sicilian food to the Castle Quarter.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "driftwood-designs", "name": "Driftwood Designs", "categories": ["retail"], "tags": ["gifts", "cards", "prints", "homeware", "welsh design"], "area": "City Centre", "address": "Royal Arcade, Cardiff", "description": "Gift shop full of cards, prints and homeware with a Welsh twist.", "added": "2026-12-04", "checked": "2026-12-04"},
-    {"id": "fabulous-welshcakes", "name": "Fabulous Welshcakes", "categories": ["retail"], "tags": ["bakery", "welshcakes"], "area": "City Centre", "address": "Castle Arcade, Cardiff (also Mermaid Quay, Cardiff Bay)", "description": "Freshly made Welsh cakes, with a second branch in Cardiff Bay.", "added": "2026-12-04", "checked": "2026-12-04"},
-    {"id": "cardiff-bakestones", "name": "Cardiff Bakestones", "categories": ["retail"], "tags": ["bakery", "welshcakes", "market"], "area": "City Centre", "address": "Cardiff Central Market, Cardiff", "description": "Welsh cakes cooked on the bakestone in front of you inside the market.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "fabulous-welshcakes", "name": "Fabulous Welshcakes", "categories": ["food-shop"], "tags": ["bakery", "welshcakes"], "area": "City Centre", "address": "Castle Arcade, Cardiff (also Mermaid Quay, Cardiff Bay)", "description": "Freshly made Welsh cakes, with a second branch in Cardiff Bay.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "cardiff-bakestones", "name": "Cardiff Bakestones", "categories": ["food-shop"], "tags": ["bakery", "welshcakes", "market"], "area": "City Centre", "address": "Cardiff Central Market, Cardiff", "description": "Welsh cakes cooked on the bakestone in front of you inside the market.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "secret-garden-florist", "name": "Secret Garden Florist", "categories": ["retail"], "tags": ["florist", "flowers", "market"], "area": "City Centre", "address": "Cardiff Central Market, Cardiff", "description": "Florist stall inside Cardiff Market.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "castle-emporium", "name": "Castle Emporium", "categories": ["retail"], "tags": ["comics", "art", "framing", "gifts", "makers"], "area": "City Centre", "address": "Womanby Street, Cardiff", "description": "Building full of small independent traders: comics, art, framing, prints and gifts.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "shelf-life-books", "name": "Shelf Life Books & Zines", "categories": ["retail"], "tags": ["books", "zines", "not-for-profit"], "area": "Canton", "address": "Cowbridge Road East, Canton, Cardiff", "description": "Not-for-profit bookshop focused on marginalised voices, with a strong zine section.", "added": "2026-12-04", "checked": "2026-12-04"},
@@ -64,7 +101,7 @@
     {"id": "maple-and-bean", "name": "Maple & Bean", "categories": ["cafe"], "tags": ["brunch", "local produce", "coffee"], "area": "City Centre", "address": "Morgan Arcade, Cardiff", "description": "Brunch café using local produce.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "the-wardrobe", "name": "The Wardrobe", "categories": ["cafe"], "tags": ["coffee", "tea", "toasties", "cakes"], "area": "Pontcanna", "address": "Kings Road Yard, Pontcanna, Cardiff", "description": "Coffee, tea, toasties and cake in the Kings Road Yard courtyard.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "scaredy-cats", "name": "Scaredy Cats", "categories": ["cafe", "bar"], "tags": ["vegetarian", "vegan options", "cocktails", "craft beer", "coffee"], "area": "City Centre", "address": "16 Working Street, Cardiff CF10 1GN", "description": "Vegetarian café by day and bar by night, from the team behind the old Bub's Bar.", "added": "2026-12-04", "checked": "2026-12-04", "features": ["vegan"]},
-    {"id": "ogof", "name": "Ogof", "categories": ["restaurant", "retail"], "tags": ["modern european", "seasonal", "natural wine", "wine shop"], "area": "Pontcanna", "address": "11 Kings Road, Pontcanna, Cardiff", "description": "Neighbourhood restaurant and natural wine shop cooking seasonal Welsh produce. Named in Condé Nast Traveller's top new UK restaurants for 2026.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "ogof", "name": "Ogof", "categories": ["restaurant", "food-shop"], "tags": ["modern european", "seasonal", "natural wine", "wine shop"], "area": "Pontcanna", "address": "11 Kings Road, Pontcanna, Cardiff", "description": "Neighbourhood restaurant and natural wine shop cooking seasonal Welsh produce. Named in Condé Nast Traveller's top new UK restaurants for 2026.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "heaneys", "name": "Heaneys", "categories": ["restaurant", "bar"], "tags": ["tasting menu", "welsh", "sunday roast", "cocktails"], "area": "Pontcanna", "address": "6-10 Romilly Crescent, Pontcanna, Cardiff CF11 9NR", "description": "Tommy Heaney's restaurant and cocktail bar, serving tasting menus and Sunday roasts.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "uisce", "name": "Uisce", "categories": ["restaurant", "bar"], "tags": ["seafood", "small plates", "wine"], "area": "Pontcanna", "address": "Romilly Crescent, Pontcanna, Cardiff (next to Heaneys)", "description": "Relaxed seafood small plates and wine by the glass.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "gorse", "name": "Gorse", "categories": ["restaurant"], "tags": ["tasting menu", "michelin star", "seasonal"], "area": "Pontcanna", "address": "Pontcanna, Cardiff", "description": "Seasonal tasting-menu restaurant holding a Michelin star.", "added": "2026-12-04", "checked": "2026-12-04", "notes": "Add street address."},
@@ -94,7 +131,7 @@
     {"id": "rum-and-fizz", "name": "Rum & Fizz", "categories": ["bar"], "tags": ["rum", "cocktails", "prosecco"], "area": "City Centre", "address": "Castle Arcade, Cardiff", "description": "Barker family cocktail bar at the entrance to Castle Arcade.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "barkers-tavern", "name": "Barker's Tavern", "categories": ["bar"], "tags": ["pub", "drinks"], "area": "City Centre", "address": "Castle Arcade, Cardiff", "description": "Barker family bar in Castle Arcade.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "vermut", "name": "Vermut", "categories": ["bar"], "tags": ["vermouth", "spanish", "small bar"], "area": "City Centre", "address": "Westgate Street, Cardiff (next to Curado)", "description": "Small Spanish-style vermouth bar.", "added": "2026-12-04", "checked": "2026-12-04"},
-    {"id": "pipes-brewery", "name": "Pipes Brewery", "categories": ["bar", "retail"], "tags": ["craft beer", "brewery", "vegan beer"], "area": "Pontcanna", "address": "183A Kings Road, Cardiff (Kings Road Yard)", "description": "Microbrewery making vegan beers, with a taproom in Kings Road Yard.", "added": "2026-12-04", "checked": "2026-12-04", "features": ["vegan"]},
+    {"id": "pipes-brewery", "name": "Pipes Brewery", "categories": ["bar", "food-shop"], "tags": ["craft beer", "brewery", "vegan beer"], "area": "Pontcanna", "address": "183A Kings Road, Cardiff (Kings Road Yard)", "description": "Microbrewery making vegan beers, with a taproom in Kings Road Yard.", "added": "2026-12-04", "checked": "2026-12-04", "features": ["vegan"]},
     {"id": "tiny-rebel", "name": "Tiny Rebel Cardiff", "categories": ["bar"], "tags": ["craft beer", "welsh brewery", "late night"], "area": "City Centre", "address": "Westgate Street, Cardiff", "description": "City bar of the independent Newport brewery.", "added": "2026-12-04", "checked": "2026-12-04", "notes": "Add street number."},
     {"id": "dorothys-fish-bar", "name": "Dorothy's Fish Bar", "categories": ["takeaway"], "tags": ["fish and chips", "chicken curry", "late night", "chippy lane"], "area": "City Centre", "address": "39-40 Caroline Street, Cardiff CF10 1FF", "description": "Chippy Lane institution, opened in 1953 by Theo and Maria Stavri. Famous for its chicken curry and chips, served late into the night.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "tonys-fish-bar", "name": "Tony's Fish Bar", "categories": ["takeaway"], "tags": ["fish and chips", "late night", "chippy lane"], "area": "City Centre", "address": "41-42 Caroline Street, Cardiff CF10 1FF", "description": "Long-standing Chippy Lane fish bar next door to Dorothy's, and its friendly rival for Cardiff's late-night loyalty.", "added": "2026-12-04", "checked": "2026-12-04"},
@@ -103,6 +140,26 @@
     {"id": "albany-fish-bar", "name": "Albany Fish Bar", "categories": ["takeaway"], "tags": ["fish and chips", "chippy", "late night", "chippy lane"], "area": "Roath", "address": "18 Albany Road, Cardiff CF24 3RQ (also 29 Caroline Street, CF10 1FF)", "description": "Family chippy open since 1967, with its original shop in Roath and a late-night branch on Chippy Lane. Holds a Guinness World Record for the fastest wrapping of chips.", "added": "2026-12-04", "checked": "2026-12-04"},
     {"id": "yans-fish-bar", "name": "Yans Fish Bar", "categories": ["takeaway"], "tags": ["fish and chips", "chippy"], "area": "Heath", "address": "182 Whitchurch Road, Cardiff", "description": "Traditional fish and chip shop on Whitchurch Road, frying since 1969 and once named Cardiff's best chippy during National Chip Week.", "added": "2026-12-04", "checked": "2026-12-04", "notes": "Confirm full postcode."},
     {"id": "posh-fish-and-chip-company", "name": "The Posh Fish & Chip Company", "categories": ["takeaway", "restaurant"], "tags": ["fish and chips", "sustainable fish"], "area": "Fairwater", "address": "Unit 1, Llantrisant Road Retail Park, Cardiff CF5 2BF", "description": "Cardiff-owned fish and chip shop founded in 2013, focused on sustainably sourced fish, with a second branch in Penarth.", "added": "2026-12-04", "checked": "2026-12-04"},
-    {"id": "rotana-grill", "name": "Rotana Grill", "categories": ["takeaway"], "tags": ["lebanese", "kebab", "falafel", "wraps", "late night", "chippy lane"], "area": "City Centre", "address": "21 Caroline Street, Cardiff CF10 1FG", "description": "Lebanese takeaway on Chippy Lane, known for generous wraps filled with grilled meat or falafel, fresh salad and sauces.", "added": "2026-12-04", "checked": "2026-12-04"}
+    {"id": "rotana-grill", "name": "Rotana Grill", "categories": ["takeaway"], "tags": ["lebanese", "kebab", "falafel", "wraps", "late night", "chippy lane"], "area": "City Centre", "address": "21 Caroline Street, Cardiff CF10 1FG", "description": "Lebanese takeaway on Chippy Lane, known for generous wraps filled with grilled meat or falafel, fresh salad and sauces.", "added": "2026-12-04", "checked": "2026-12-04"},
+    {"id": "clwb-ifor-bach", "name": "Clwb Ifor Bach", "categories": ["venue"], "tags": ["live music", "gigs", "club nights", "womanby street"], "area": "City Centre", "address": "11 Womanby Street, Cardiff CF10 1BR", "website": "https://www.clwb.net/", "description": "Grassroots live music venue and club, a fixture of Womanby Street since 1983 and a launch pad for local and up-and-coming bands.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "fuel-rock-club", "name": "Fuel Rock Club", "categories": ["venue", "bar"], "tags": ["rock", "metal", "live music", "womanby street", "beer garden"], "area": "City Centre", "address": "5 Womanby Street, Cardiff CF10 1BR", "website": "https://www.fuelrockclub.com/", "description": "Cardiff's only dedicated rock and metal venue, with gigs through the week and a covered beer garden.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "chapter-arts-centre", "name": "Chapter Arts Centre", "categories": ["venue", "bar"], "tags": ["cinema", "theatre", "gallery", "arts", "cafe bar", "real ale"], "area": "Canton", "address": "Market Road, Cardiff CF5 1QE", "website": "http://www.chapter.org/", "description": "Canton arts centre with an independent cinema, theatre and galleries, plus a busy café bar.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "the-gate", "name": "The Gate Arts & Community Centre", "categories": ["venue"], "tags": ["arts", "community", "performances", "classes"], "area": "Roath", "address": "Keppoch Street, Cardiff CF24 3JW", "description": "Community arts centre in Roath hosting performances, classes and events.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "porters", "name": "Porter's", "categories": ["pub", "venue"], "tags": ["live music", "pub theatre", "grassroots venue"], "area": "City Centre", "address": "Harlech Court, Bute Terrace, Cardiff CF10 2FE", "description": "Pub and grassroots music venue, also home to The Other Room, a pub theatre for Welsh acting talent.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "cathays-beer-house", "name": "Cathays Beer House", "categories": ["pub"], "tags": ["micropub", "real ale", "craft beer", "cider"], "area": "Cathays", "address": "109 Crwys Road, Cardiff CF24 4NF", "features": ["dog-friendly"], "description": "Cardiff's first micropub, in a former post office, pouring changing local and independent beers straight from the cask.", "notes": "CAMRA notes occasional temporary closures; their Facebook page has updates.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "the-halfway", "name": "The Halfway", "categories": ["pub"], "tags": ["real ale", "pub food", "sport"], "area": "Pontcanna", "address": "247 Cathedral Road, Cardiff CF11 9PP", "description": "Busy, independently run pub on Cathedral Road with a big central bar and plenty of space to eat and drink.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "gwaelod-y-garth-inn", "name": "Gwaelod-y-Garth Inn", "categories": ["pub"], "tags": ["real ale", "cider", "village pub", "community"], "area": "Gwaelod-y-Garth", "address": "Main Road, Gwaelod-y-Garth, Cardiff CF15 9HH", "description": "Friendly independent village pub on the city's northern edge, named Cardiff CAMRA Pub of the Year 2026.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "jt-morgan-butchers", "name": "JT Morgan Butchers", "categories": ["food-shop"], "tags": ["butcher", "welsh lamb", "market"], "area": "City Centre", "address": "Cardiff Central Market, Cardiff CF10 1AU", "description": "Family butcher trading in Cardiff Market since 1861, known for quality Welsh meat including salt marsh lamb.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "ashtons-fishmongers", "name": "Ashton's Fishmongers", "categories": ["food-shop"], "tags": ["fishmonger", "seafood", "market"], "area": "City Centre", "address": "Cardiff Central Market, Cardiff CF10 1AU", "description": "Fishmonger in Cardiff Market since the 1890s, and Wales' largest independent fishmonger.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "sullivans-fruit-veg", "name": "Sullivans Fruit & Veg", "categories": ["food-shop"], "tags": ["greengrocer", "fruit", "vegetables", "market"], "area": "City Centre", "address": "Cardiff Central Market, Cardiff CF10 1AU", "description": "Family greengrocer in Cardiff Market, run through the generations for more than 70 years.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "pettigrew-bakeries", "name": "Pettigrew Bakeries", "categories": ["food-shop"], "tags": ["bakery", "sourdough", "pastries", "bread"], "area": "Canton", "address": "595 Cowbridge Road East, Cardiff CF5 1BE", "description": "Family-run artisan bakery and one of Cardiff's craft sourdough pioneers, with organic loaves slow-fermented over 72 hours. Several shops around the city.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "madhav", "name": "Madhav", "categories": ["food-shop", "cafe"], "tags": ["indian", "grocery", "vegetarian", "thali", "street food"], "area": "Riverside", "address": "59 Lower Cathedral Road, Cardiff CF11 6LW", "features": ["vegan"], "description": "Family-run Indian grocery with an all-vegetarian street-food café, a Riverside institution for great-value thalis.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "clarks-pies", "name": "Clark's Pies", "categories": ["food-shop", "takeaway"], "tags": ["pies", "bakery", "clarkie"], "area": "Grangetown", "address": "Bromsgrove Street, Grangetown, Cardiff", "description": "Family pie maker founded in 1913 by Mary Clark, famous for the oval beef-and-potato 'Clarkie'.", "notes": "Confirm street number and current branch list.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "the-pie-box", "name": "The Pie Box", "categories": ["food-shop", "takeaway"], "tags": ["vegan", "pies", "bakery"], "area": "Riverside", "address": "6 Tudor Street, Cardiff", "features": ["vegan"], "description": "Independent vegan bakery and pie shop a short walk from the city centre.", "notes": "Opening days vary between sources; confirm.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "rainbow-fresh-produce", "name": "Rainbow Fresh Produce", "categories": ["food-shop"], "tags": ["greengrocer", "local produce", "eggs", "dairy"], "area": "Llandaff North", "address": "Llandaff North, Cardiff", "description": "Neighbourhood greengrocer stocking produce from local independents, from Barry dairy milk to Welsh farm eggs. Free local delivery.", "notes": "Add street address.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "o-constantinou-and-sons", "name": "O.Constantinou & Sons", "categories": ["hair-beauty"], "tags": ["hair salon", "wig fitting", "family-run"], "area": "Cathays", "address": "99 Crwys Road, Cardiff CF24 4NF", "description": "Three-generation family salon on Crwys Road since 1960, a multiple Cardiff Life Awards winner and accredited Little Princess Trust wig fitters.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "ken-picton-salon", "name": "Ken Picton Salon", "categories": ["hair-beauty"], "tags": ["hair salon", "award-winning"], "area": "Cardiff Bay", "address": "8 Mermaid Quay, Cardiff CF10 5BZ", "description": "Multi-award-winning salon, five times Wales & South West Hairdresser of the Year, with its own deli next door.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "cyclopaedia", "name": "Cyclopaedia", "categories": ["repairs", "retail"], "tags": ["bike repair", "bike shop", "servicing", "wheel building"], "area": "Cathays", "address": "116 Crwys Road, Cardiff CF24 4NR", "description": "Independent bike shop since 1994, with a full workshop for servicing, repairs and wheel building.", "added": "2026-12-05", "checked": "2026-12-05"},
+    {"id": "jalo-and-stitch", "name": "Jalo & Stitch", "categories": ["repairs"], "tags": ["alterations", "clothing repairs", "zips", "leather"], "area": "Canton", "address": "218 Cowbridge Road East, Cardiff", "description": "Alterations and clothing repairs, from buttons and zips to sleeve shortening and leather fixes.", "added": "2026-12-05", "checked": "2026-12-05"}
   ]
 }

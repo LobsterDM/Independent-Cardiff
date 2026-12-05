@@ -7,7 +7,7 @@ or "remove X, it's closed".
 - `businesses.json`: the listings (one business per line). `meta.features` lists allowed features.
 - `collections.json`: hand-picked collections (ordered lists of business ids).
 - `index.html`: hand-written searchable directory; reads both JSON files. Supports
-  ?q= ?tag= ?area= ?cat= ?feature= query params.
+  ?q= ?tag= ?area= ?group= ?cat= ?feature= query params (and #group or #category hashes).
 - `build.py`: GENERATES place/<id>/, collections/, new/, feed.xml, sitemap.xml.
   Never hand-edit generated files; always run `python3 build.py` after any data change.
 - `assets/site.css`: styles for generated pages.
@@ -24,7 +24,11 @@ or "remove X, it's closed".
 
 ## Listing rules
 - Only local independent businesses in Cardiff. No chains (a small Cardiff/Welsh group of a
-  few sites is fine). Categories: retail, restaurant, cafe, bar, takeaway.
+  few sites is fine). Categories (meta.categories) sit in groups (meta.groups):
+  Eat & drink = restaurant, cafe, bar, pub, takeaway; Shop = retail, food-shop;
+  Culture & going out = venue; Services = hair-beauty, repairs. A new category must be added to
+  meta.categories, one meta.groups entry, SCHEMA_TYPE in build.py, the form list in build.py,
+  CATEGORIES in worker/suggest-worker.js and the issue template.
 - Never add ratings, review scores or review quotes.
 - Descriptions in our own words, one or two short sentences.
 - Never invent a website, Instagram handle, phone or street number. Omit unknown fields;
